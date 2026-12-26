@@ -2,8 +2,14 @@
   {
     "id": "ugcnet",
     "emoji": "📚",
-    "en": { "name": "UGC NET", "desc": "Political Science (Paper 2)" },
-    "hi": { "name": "UGC NET", "desc": "राजनीति विज्ञान (पेपर 2)" },
+    "en": {
+      "name": "UGC NET",
+      "desc": "Political Science (Paper 2)"
+    },
+    "hi": {
+      "name": "UGC NET",
+      "desc": "राजनीति विज्ञान (पेपर 2)"
+    },
     "topics": [
       {
         "en": "Unit 10: Governance & Public Policy",
