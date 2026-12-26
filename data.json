@@ -18,10 +18,23 @@
         "video": "https://www.youtube.com/results?search_query=UPSC+Art+and+Culture+Nitin+Singhania+lecture",
         "notes": "OBJECTIVE REVISION NOTES — ART & CULTURE:\n• Temple Architecture: Nagara (North — curved shikhara, no boundary wall), Dravida (South — pyramidal vimana, tall gopuram, boundary wall), Vesara (Deccan hybrid).\n• Sculpture Schools: Gandhara (Greco-Roman, grey schist, wavy hair), Mathura (Indigenous, spotted red sandstone, smiling Buddha), Amaravati (white marble, narrative panels).\n• Classical Dances (8): Bharatanatyam (TN), Kathak (North), Kathakali & Mohiniyattam (Kerala), Kuchipudi (AP), Odissi (Odisha), Manipuri (Manipur), Sattriya (Assam).\n• UNESCO Early Sites: Ajanta, Ellora, Agra Fort, Taj Mahal (all 1983).\n• Buddhist Councils: 1st (Rajgir — Ajatashatru), 2nd (Vaishali — Kalashoka), 3rd (Pataliputra — Ashoka), 4th (Kashmir — Kanishka).",
         "quiz": [
-          { "q": "Which temple architecture style is characterized by curved towers (shikhara) and no boundary walls?", "options": ["Dravida", "Nagara", "Vesara", "Kalinga"], "ans": 1, "exp": "Nagara style (North India) features curvilinear shikharas and typically lacks elaborate boundary walls." }
+          {
+            "q": "Which temple architecture style is characterized by curved towers (shikhara) and no boundary walls?",
+            "options": [
+              "Dravida",
+              "Nagara",
+              "Vesara",
+              "Kalinga"
+            ],
+            "ans": 1,
+            "exp": "Nagara style (North India) features curvilinear shikharas and typically lacks elaborate boundary walls."
+          }
         ],
         "flashcards": [
-          { "front": "Gandhara vs Mathura School", "back": "Gandhara: Greco-Roman influence, grey schist stone. Mathura: Indigenous, spotted red sandstone." }
+          {
+            "front": "Gandhara vs Mathura School",
+            "back": "Gandhara: Greco-Roman influence, grey schist stone. Mathura: Indigenous, spotted red sandstone."
+          }
         ]
       },
       {
@@ -32,10 +45,23 @@
         "video": "https://www.youtube.com/results?search_query=UPSC+Modern+Indian+History+Spectrum+complete",
         "notes": "OBJECTIVE REVISION NOTES — MODERN HISTORY:\n• Key Acts: Regulating Act 1773 (1st Gov-Gen of Bengal: Warren Hastings), Charter Act 1833 (1st Gov-Gen of India: William Bentinck), GOI Act 1858 (1st Viceroy: Canning), 1909 (Morley-Minto, separate electorates), 1919 (Montagu-Chelmsford, dyarchy in provinces), 1935 (Provincial autonomy, Federal Court).\n• Key Movements: Swadeshi (1905), Home Rule (1916), Non-Cooperation (1920–22, Chauri Chaura), Civil Disobedience / Dandi March (1930), Quit India (1942).\n• Famous Sessions: 1885 Bombay (W.C. Bonnerjee), 1907 Surat (Split), 1916 Lucknow (Reunion & Pact), 1929 Lahore (Purna Swaraj — Nehru), 1931 Karachi (Fundamental Rights — Patel).",
         "quiz": [
-          { "q": "The 'Safety Valve' theory is associated with the formation of which organization?", "options": ["Muslim League", "Indian National Congress", "Ghadar Party", "Swaraj Party"], "ans": 1, "exp": "Lala Lajpat Rai used the 'Safety Valve' theory to describe A.O. Hume's role in founding the INC in 1885." }
+          {
+            "q": "The 'Safety Valve' theory is associated with the formation of which organization?",
+            "options": [
+              "Muslim League",
+              "Indian National Congress",
+              "Ghadar Party",
+              "Swaraj Party"
+            ],
+            "ans": 1,
+            "exp": "Lala Lajpat Rai used the 'Safety Valve' theory to describe A.O. Hume's role in founding the INC in 1885."
+          }
         ],
         "flashcards": [
-          { "front": "Non-Cooperation Movement (1920–22)", "back": "Launched by Gandhi; called off in Feb 1922 after the Chauri Chaura incident." }
+          {
+            "front": "Non-Cooperation Movement (1920–22)",
+            "back": "Launched by Gandhi; called off in Feb 1922 after the Chauri Chaura incident."
+          }
         ]
       },
       {
@@ -45,10 +71,23 @@
         "video": "https://www.youtube.com/results?search_query=UPSC+Geography+Environment+lecture",
         "notes": "OBJECTIVE REVISION NOTES — GEOGRAPHY & ENVIRONMENT:\n• Atmosphere Layers: Troposphere (weather), Stratosphere (ozone layer), Mesosphere (coldest), Thermosphere (radio waves / ionosphere).\n• Tropic of Cancer (23.5°N): Passes through 8 states — GJ, RJ, MP, CG, JH, WB, TR, MZ.\n• Major Passes: Zoji La (J&K/Ladakh), Rohtang & Shipki La (HP), Nathu La & Jelep La (Sikkim), Bomdi La (Arunachal).\n• Key Env Acts: Wildlife Protection Act (1972), Water Act (1974), Forest Conservation Act (1980), Air Act (1981), Environment Protection Act (1986), Biological Diversity Act (2002).\n• Global Treaties: Ramsar (1971, wetlands), CITES (1973), Montreal Protocol (1987, ozone), Paris Agreement (2015, climate).",
         "quiz": [
-          { "q": "Which layer of the atmosphere contains the ozone layer?", "options": ["Troposphere", "Stratosphere", "Mesosphere", "Thermosphere"], "ans": 1, "exp": "The ozone layer is concentrated in the lower portion of the Stratosphere." }
+          {
+            "q": "Which layer of the atmosphere contains the ozone layer?",
+            "options": [
+              "Troposphere",
+              "Stratosphere",
+              "Mesosphere",
+              "Thermosphere"
+            ],
+            "ans": 1,
+            "exp": "The ozone layer is concentrated in the lower portion of the Stratosphere."
+          }
         ],
         "flashcards": [
-          { "front": "El Niño", "back": "Warming of eastern tropical Pacific surface waters, often weakening the Indian Monsoon." }
+          {
+            "front": "El Niño",
+            "back": "Warming of eastern tropical Pacific surface waters, often weakening the Indian Monsoon."
+          }
         ]
       },
       {
@@ -59,10 +98,23 @@
         "video": "https://www.youtube.com/results?search_query=UPSC+Indian+Polity+Laxmikanth+lecture",
         "notes": "OBJECTIVE REVISION NOTES — INDIAN POLITY:\n• Preamble: Amended once by 42nd Amendment (1976) — added Socialist, Secular, Integrity.\n• Key Articles: Art. 14 (Equality), Art. 17 (Untouchability), Art. 19 (Freedoms), Art. 21 (Life & Liberty), Art. 32 (Writs — SC), Art. 40 (Panchayats), Art. 44 (UCC), Art. 50 (Separation of Judiciary), Art. 110 (Money Bill), Art. 112 (Budget), Art. 226 (Writs — HC), Art. 280 (Finance Commission), Art. 324 (ECI), Art. 352/356/360 (Emergencies), Art. 368 (Amendment).\n• Landmark Cases: Kesavananda Bharati (1973 — Basic Structure), Maneka Gandhi (1978 — Due Process), S.R. Bommai (1994 — Art. 356 limits), Puttaswamy (2017 — Privacy).",
         "quiz": [
-          { "q": "Which Article empowers the President to proclaim a Financial Emergency?", "options": ["Article 352", "Article 356", "Article 360", "Article 368"], "ans": 2, "exp": "Article 360 deals with Financial Emergency (never invoked in India so far)." }
+          {
+            "q": "Which Article empowers the President to proclaim a Financial Emergency?",
+            "options": [
+              "Article 352",
+              "Article 356",
+              "Article 360",
+              "Article 368"
+            ],
+            "ans": 2,
+            "exp": "Article 360 deals with Financial Emergency (never invoked in India so far)."
+          }
         ],
         "flashcards": [
-          { "front": "Basic Structure Doctrine", "back": "Kesavananda Bharati v. State of Kerala (1973) — Parliament cannot alter the Constitution's basic structure." }
+          {
+            "front": "Basic Structure Doctrine",
+            "back": "Kesavananda Bharati v. State of Kerala (1973) — Parliament cannot alter the Constitution's basic structure."
+          }
         ]
       },
       {
@@ -72,10 +124,23 @@
         "video": "https://www.youtube.com/results?search_query=UPSC+Indian+Economy+and+IR+lecture",
         "notes": "OBJECTIVE REVISION NOTES — ECONOMY & IR:\n• Monetary Policy: RBI tools — Quantitative (Repo, Reverse Repo, CRR, SLR, Bank Rate, OMO) & Qualitative (Margin requirements, Moral suasion).\n• Inflation Indices: CPI (measured by NSO, used by RBI for 4%±2% targeting) vs WPI (Office of Economic Adviser).\n• Fiscal Policy: FRBM Act 2003; Primary Deficit = Fiscal Deficit − Interest Payments.\n• Key IR Groupings: UN (1945, HQ New York), ICJ (The Hague), WTO (1995, Geneva), ASEAN (1967, Jakarta), SAARC (1985, Kathmandu), BRICS (2009), QUAD (India, US, Japan, Australia).",
         "quiz": [
-          { "q": "Which committee recommended the setting up of the Monetary Policy Committee (MPC)?", "options": ["Narasimham Committee", "Urjit Patel Committee", "Kelkar Committee", "Sarkaria Committee"], "ans": 1, "exp": "The Urjit Patel Committee (2014) recommended inflation targeting and the MPC." }
+          {
+            "q": "Which committee recommended the setting up of the Monetary Policy Committee (MPC)?",
+            "options": [
+              "Narasimham Committee",
+              "Urjit Patel Committee",
+              "Kelkar Committee",
+              "Sarkaria Committee"
+            ],
+            "ans": 1,
+            "exp": "The Urjit Patel Committee (2014) recommended inflation targeting and the MPC."
+          }
         ],
         "flashcards": [
-          { "front": "FRBM Act, 2003", "back": "Fiscal Responsibility and Budget Management Act for reducing fiscal deficit." }
+          {
+            "front": "FRBM Act, 2003",
+            "back": "Fiscal Responsibility and Budget Management Act for reducing fiscal deficit."
+          }
         ]
       },
       {
@@ -85,10 +150,23 @@
         "video": "https://www.youtube.com/results?search_query=UPSC+GS+4+Ethics+Integrity+Aptitude+lecture",
         "notes": "OBJECTIVE REVISION NOTES — ETHICS:\n• Nolan Committee (1995) — 7 Principles of Public Life: Selflessness, Integrity, Objectivity, Accountability, Openness, Honesty, Leadership.\n• Core Philosophers: Socrates (Virtue is Knowledge), Aristotle (Golden Mean), Kant (Categorical Imperative / Duty), Bentham & Mill (Utilitarianism), Gandhi (Sarvodaya, Seven Social Sins).\n• Emotional Intelligence (Daniel Goleman): Self-awareness, Self-regulation, Motivation, Empathy, Social Skills.",
         "quiz": [
-          { "q": "The Seven Principles of Public Life were recommended by which committee?", "options": ["Nolan Committee", "Punchhi Committee", "2nd ARC", "Hota Committee"], "ans": 0, "exp": "The Nolan Committee (UK, 1995) outlined the seven foundational principles for public office." }
+          {
+            "q": "The Seven Principles of Public Life were recommended by which committee?",
+            "options": [
+              "Nolan Committee",
+              "Punchhi Committee",
+              "2nd ARC",
+              "Hota Committee"
+            ],
+            "ans": 0,
+            "exp": "The Nolan Committee (UK, 1995) outlined the seven foundational principles for public office."
+          }
         ],
         "flashcards": [
-          { "front": "Categorical Imperative", "back": "Immanuel Kant's ethical rule: act only according to a maxim you could wish to become a universal law." }
+          {
+            "front": "Categorical Imperative",
+            "back": "Immanuel Kant's ethical rule: act only according to a maxim you could wish to become a universal law."
+          }
         ]
       }
     ]
@@ -112,10 +190,23 @@
         "video": "https://www.youtube.com/results?search_query=UPPCS+GS+Paper+5+UP+Special+lecture",
         "notes": "OBJECTIVE REVISION NOTES — UP SPECIAL (POLITY & HISTORY):\n• Administration: 75 Districts, 18 Divisions.\n• Seats: Lok Sabha 80 | Rajya Sabha 31 | Vidhan Sabha 403 | Vidhan Parishad 100 (all highest in India).\n• Capital History: Agra → Allahabad (1858) → Lucknow (partial 1921, full 1935).\n• High Court: Allahabad High Court (est. 1866; bench at Lucknow).\n• Key Heritage: Sarnath (Buddha's 1st sermon), Kushinagar (Mahaparinirvana), Shravasti, Fatehpur Sikri, Bara Imambara (Lucknow).\n• Folk Dances: Charkula (Braj), Kajri & Rasiya, Nautanki, Raslila.",
         "quiz": [
-          { "q": "How many Lok Sabha and Rajya Sabha seats does Uttar Pradesh have?", "options": ["75 and 30", "80 and 31", "82 and 32", "78 and 29"], "ans": 1, "exp": "Uttar Pradesh sends 80 members to Lok Sabha and 31 to Rajya Sabha." }
+          {
+            "q": "How many Lok Sabha and Rajya Sabha seats does Uttar Pradesh have?",
+            "options": [
+              "75 and 30",
+              "80 and 31",
+              "82 and 32",
+              "78 and 29"
+            ],
+            "ans": 1,
+            "exp": "Uttar Pradesh sends 80 members to Lok Sabha and 31 to Rajya Sabha."
+          }
         ],
         "flashcards": [
-          { "front": "UP Vidhan Sabha & Parishad", "back": "403 Assembly seats and 100 Legislative Council seats." }
+          {
+            "front": "UP Vidhan Sabha & Parishad",
+            "back": "403 Assembly seats and 100 Legislative Council seats."
+          }
         ]
       },
       {
@@ -126,10 +217,23 @@
         "video": "https://www.youtube.com/results?search_query=UPPCS+GS+Paper+6+UP+Economy+Geography",
         "notes": "OBJECTIVE REVISION NOTES — UP SPECIAL (GEO & ECONOMY):\n• Geography: Borders 8 states + 1 UT (Delhi) + 1 country (Nepal). Sonbhadra is the only district bordering 4 states (MP, CG, JH, BR).\n• Largest/Smallest Districts (Area): Lakhimpur Kheri (largest), Hapur (smallest).\n• Wildlife: Only National Park — Dudhwa NP (Lakhimpur Kheri); Tiger Reserves — Dudhwa, Pilibhit, Amangarh, Ranipur.\n• Major Rivers: Ganga, Yamuna, Gomti, Ghaghara, Betwa, Chambal, Son.\n• Key Schemes: ODOP (One District One Product, 2018), Mukhyamantri Kanya Sumangala, Vishwakarma Shram Samman.",
         "quiz": [
-          { "q": "Which initiative of UP promotes unique local products from each of its 75 districts?", "options": ["ODOP", "PM Gati Shakti", "Make in UP", "Kanya Sumangala"], "ans": 0, "exp": "ODOP (One District One Product) promotes traditional industries in every UP district." }
+          {
+            "q": "Which initiative of UP promotes unique local products from each of its 75 districts?",
+            "options": [
+              "ODOP",
+              "PM Gati Shakti",
+              "Make in UP",
+              "Kanya Sumangala"
+            ],
+            "ans": 0,
+            "exp": "ODOP (One District One Product) promotes traditional industries in every UP district."
+          }
         ],
         "flashcards": [
-          { "front": "Sonbhadra District", "back": "Only district in India bordering 4 states: MP, Chhattisgarh, Jharkhand, and Bihar." }
+          {
+            "front": "Sonbhadra District",
+            "back": "Only district in India bordering 4 states: MP, Chhattisgarh, Jharkhand, and Bihar."
+          }
         ]
       },
       {
@@ -139,10 +243,23 @@
         "video": "https://www.youtube.com/results?search_query=UPPCS+Indian+Polity+Ghatna+Chakra",
         "notes": "OBJECTIVE REVISION NOTES — PANCHAYATI RAJ:\n• Committees: Balwant Rai Mehta (1957 — 3-tier), Ashok Mehta (1977 — 2-tier), G.V.K. Rao (1985), L.M. Singhvi (1986 — constitutional status).\n• 73rd Amendment (1992): Part IX, Articles 243–243O, 11th Schedule (29 subjects). Effective April 24, 1993.\n• 74th Amendment (1992): Part IX-A, Municipalities, 12th Schedule (18 subjects).\n• First State: Rajasthan (Nagaur, Oct 2, 1959), followed by Andhra Pradesh.",
         "quiz": [
-          { "q": "Which Constitutional Amendment gave constitutional status to Panchayati Raj?", "options": ["42nd", "44th", "73rd", "74th"], "ans": 2, "exp": "The 73rd Constitutional Amendment Act, 1992 added Part IX and the 11th Schedule." }
+          {
+            "q": "Which Constitutional Amendment gave constitutional status to Panchayati Raj?",
+            "options": [
+              "42nd",
+              "44th",
+              "73rd",
+              "74th"
+            ],
+            "ans": 2,
+            "exp": "The 73rd Constitutional Amendment Act, 1992 added Part IX and the 11th Schedule."
+          }
         ],
         "flashcards": [
-          { "front": "Article 40", "back": "DPSP directing the State to organize Village Panchayats." }
+          {
+            "front": "Article 40",
+            "back": "DPSP directing the State to organize Village Panchayats."
+          }
         ]
       }
     ]
@@ -165,10 +282,23 @@
         "video": "https://www.youtube.com/results?search_query=Ancient+and+Medieval+History+GS+foundation",
         "notes": "OBJECTIVE REVISION NOTES — ANCIENT & MEDIEVAL:\n• Indus Valley: Harappa (Ravi, Daya Ram Sahni 1921), Mohenjodaro (Indus, R.D. Banerji 1922), Lothal (dockyard), Dholavira (water management).\n• Mauryan Empire: Chandragupta (Kautilya's Arthashastra), Bindusara, Ashoka (Kalinga War 261 BCE, Rock Edict XIII).\n• Delhi Sultanate (1206–1526): Slave, Khilji, Tughlaq, Sayyid, Lodi.\n• Mughals: Babur (1st Panipat 1526), Akbar (2nd Panipat 1556, Din-i-Ilahi), Shah Jahan (architecture peak), Aurangzeb (died 1707).",
         "quiz": [
-          { "q": "Who authored the ancient treatise 'Arthashastra'?", "options": ["Megasthenes", "Kautilya (Chanakya)", "Kalidasa", "Panini"], "ans": 1, "exp": "Kautilya authored the Arthashastra during the Mauryan Empire." }
+          {
+            "q": "Who authored the ancient treatise 'Arthashastra'?",
+            "options": [
+              "Megasthenes",
+              "Kautilya (Chanakya)",
+              "Kalidasa",
+              "Panini"
+            ],
+            "ans": 1,
+            "exp": "Kautilya authored the Arthashastra during the Mauryan Empire."
+          }
         ],
         "flashcards": [
-          { "front": "Kalinga War (261 BCE)", "back": "Fought by Ashoka; described in Major Rock Edict XIII; led him to embrace Dhamma." }
+          {
+            "front": "Kalinga War (261 BCE)",
+            "back": "Fought by Ashoka; described in Major Rock Edict XIII; led him to embrace Dhamma."
+          }
         ]
       },
       {
@@ -178,10 +308,23 @@
         "video": "https://www.youtube.com/results?search_query=Lucent+General+Science+complete+lecture",
         "notes": "OBJECTIVE REVISION NOTES — GENERAL SCIENCE:\n• Physics SI Units: Force (Newton), Energy/Work (Joule), Power (Watt), Pressure (Pascal), Frequency (Hertz), Electric Current (Ampere), Resistance (Ohm).\n• Chemistry: pH < 7 (Acidic), pH = 7 (Neutral), pH > 7 (Basic). Bleaching Powder (CaOCl2), Baking Soda (NaHCO3), Washing Soda (Na2CO3·10H2O).\n• Biology: Cell powerhouse (Mitochondria), Protein factory (Ribosome), Suicide bag (Lysosome). Fat-soluble vitamins (A, D, E, K); Water-soluble (B, C). Universal donor (O−), Universal recipient (AB+).",
         "quiz": [
-          { "q": "Which vitamin is synthesized in the human skin in the presence of sunlight?", "options": ["Vitamin A", "Vitamin B12", "Vitamin C", "Vitamin D"], "ans": 3, "exp": "UV-B rays trigger Vitamin D synthesis in human skin." }
+          {
+            "q": "Which vitamin is synthesized in the human skin in the presence of sunlight?",
+            "options": [
+              "Vitamin A",
+              "Vitamin B12",
+              "Vitamin C",
+              "Vitamin D"
+            ],
+            "ans": 3,
+            "exp": "UV-B rays trigger Vitamin D synthesis in human skin."
+          }
         ],
         "flashcards": [
-          { "front": "Fat-Soluble Vitamins", "back": "Vitamins A, D, E, and K (stored in liver and adipose tissues)." }
+          {
+            "front": "Fat-Soluble Vitamins",
+            "back": "Vitamins A, D, E, and K (stored in liver and adipose tissues)."
+          }
         ]
       }
     ]
@@ -205,10 +348,23 @@
         "video": "https://www.youtube.com/results?search_query=UPSC+EPFO+APFC+Industrial+Relations+Labour+Laws",
         "notes": "OBJECTIVE REVISION NOTES — IR & LABOUR LAWS:\n• Constitution: Labour is in the Concurrent List. Key Articles: Art. 23 (no forced labour), Art. 24 (no child labour <14), Art. 39(d) (equal pay), Art. 41/42/43 (right to work, humane conditions, living wage).\n• Four Labour Codes (2019–20): (1) Code on Wages 2019, (2) Industrial Relations Code 2020, (3) Code on Social Security 2020, (4) OSH&WC Code 2020.\n• Key Acts: Trade Unions Act (1926), Payment of Wages (1936), Industrial Disputes (1947), Minimum Wages (1948), Factories Act (1948).\n• ILO: Founded 1919, HQ Geneva — India is a founding member.",
         "quiz": [
-          { "q": "Under which list of the Indian Constitution does 'Labour' fall?", "options": ["Union List", "State List", "Concurrent List", "Residuary List"], "ans": 2, "exp": "Labour welfare, trade unions, and industrial disputes are in the Concurrent List." }
+          {
+            "q": "Under which list of the Indian Constitution does 'Labour' fall?",
+            "options": [
+              "Union List",
+              "State List",
+              "Concurrent List",
+              "Residuary List"
+            ],
+            "ans": 2,
+            "exp": "Labour welfare, trade unions, and industrial disputes are in the Concurrent List."
+          }
         ],
         "flashcards": [
-          { "front": "ILO Headquarters", "back": "Geneva, Switzerland (founded in 1919 under the Treaty of Versailles)." }
+          {
+            "front": "ILO Headquarters",
+            "back": "Geneva, Switzerland (founded in 1919 under the Treaty of Versailles)."
+          }
         ]
       },
       {
@@ -218,10 +374,23 @@
         "video": "https://www.youtube.com/results?search_query=UPSC+EPFO+APFC+General+Accounting+Principles",
         "notes": "OBJECTIVE REVISION NOTES — SOCIAL SECURITY & ACCOUNTING:\n• Social Security Acts: Employees' Compensation Act (1923), ESI Act (1948), EPF & MP Act (1952), Maternity Benefit Act (1961 — 26 weeks), Payment of Gratuity Act (1972 — 5 yrs continuous service).\n• Accounting Equation: Assets = Liabilities + Capital.\n• Golden Rules of Accounting: Personal (Debit receiver, Credit giver) | Real (Debit what comes in, Credit what goes out) | Nominal (Debit expenses/losses, Credit incomes/gains).\n• Key Concepts: Going Concern, Accrual, Consistency, Conservatism (anticipate no profit, provide for all possible losses), Matching Principle.",
         "quiz": [
-          { "q": "The fundamental accounting equation is:", "options": ["Assets = Liabilities - Capital", "Assets = Liabilities + Capital", "Capital = Assets + Liabilities", "Revenue = Assets + Expenses"], "ans": 1, "exp": "Assets always equal Liabilities plus Owner's Capital." }
+          {
+            "q": "The fundamental accounting equation is:",
+            "options": [
+              "Assets = Liabilities - Capital",
+              "Assets = Liabilities + Capital",
+              "Capital = Assets + Liabilities",
+              "Revenue = Assets + Expenses"
+            ],
+            "ans": 1,
+            "exp": "Assets always equal Liabilities plus Owner's Capital."
+          }
         ],
         "flashcards": [
-          { "front": "Conservatism Principle", "back": "Anticipate no future profits, but provide for all possible future losses." }
+          {
+            "front": "Conservatism Principle",
+            "back": "Anticipate no future profits, but provide for all possible future losses."
+          }
         ]
       }
     ]
@@ -245,10 +414,23 @@
         "video": "https://www.youtube.com/results?search_query=CUET+PG+Political+Science+Western+Political+Thought",
         "notes": "OBJECTIVE REVISION NOTES — WESTERN THINKERS & BOOKS:\n• Plato: 'The Republic' (Justice, Philosopher King, Allegory of Cave).\n• Aristotle: 'Politics' (Father of Political Science, Golden Mean, Distributive Justice).\n• Machiavelli: 'The Prince' (1532, Lion & Fox, separation of politics from ethics).\n• Hobbes: 'Leviathan' (1651, absolute sovereign, state of nature = solitary, poor, nasty, brutish, short).\n• Locke: 'Two Treatises of Government' (1689, natural rights: Life, Liberty, Property; limited govt).\n• Rousseau: 'The Social Contract' (1762, General Will, Popular Sovereignty).\n• J.S. Mill: 'On Liberty' (1859, Harm Principle), 'Subjection of Women' (1869).\n• Marx: 'Communist Manifesto' (1848), 'Das Kapital' (1867 — Historical Materialism, Surplus Value).",
         "quiz": [
-          { "q": "Who wrote 'The Prince'?", "options": ["Plato", "Aristotle", "Machiavelli", "Hobbes"], "ans": 2, "exp": "Niccolò Machiavelli wrote 'The Prince' (1532)." }
+          {
+            "q": "Who wrote 'The Prince'?",
+            "options": [
+              "Plato",
+              "Aristotle",
+              "Machiavelli",
+              "Hobbes"
+            ],
+            "ans": 2,
+            "exp": "Niccolò Machiavelli wrote 'The Prince' (1532)."
+          }
         ],
         "flashcards": [
-          { "front": "John Locke's Natural Rights", "back": "Life, Liberty, and Property (limited constitutional government)." }
+          {
+            "front": "John Locke's Natural Rights",
+            "back": "Life, Liberty, and Property (limited constitutional government)."
+          }
         ]
       },
       {
@@ -258,10 +440,23 @@
         "video": "https://www.youtube.com/results?search_query=CUET+PG+Modern+Indian+Political+Thought",
         "notes": "OBJECTIVE REVISION NOTES — INDIAN THINKERS & THEORY:\n• Kautilya: 'Arthashastra' — Saptanga Theory (7 limbs of state) & Mandala Theory (foreign policy).\n• Gandhi: 'Hind Swaraj' (1909) — Satyagraha, Ahimsa, Trusteeship, Gram Swaraj.\n• Ambedkar: 'Annihilation of Caste' (1936), 'Who Were the Shudras?' — Social Democracy, Constitutional Morality.\n• Key Theory Concepts: Isaiah Berlin ('Two Concepts of Liberty' — Negative vs Positive), John Rawls ('A Theory of Justice' — Veil of Ignorance, Difference Principle), Robert Nozick ('Anarchy, State, and Utopia' — Entitlement Theory).",
         "quiz": [
-          { "q": "Who introduced the 'Veil of Ignorance' thought experiment?", "options": ["Robert Nozick", "John Rawls", "Amartya Sen", "Isaiah Berlin"], "ans": 1, "exp": "John Rawls used it in 'A Theory of Justice' (1971)." }
+          {
+            "q": "Who introduced the 'Veil of Ignorance' thought experiment?",
+            "options": [
+              "Robert Nozick",
+              "John Rawls",
+              "Amartya Sen",
+              "Isaiah Berlin"
+            ],
+            "ans": 1,
+            "exp": "John Rawls used it in 'A Theory of Justice' (1971)."
+          }
         ],
         "flashcards": [
-          { "front": "Difference Principle", "back": "Rawls: social/economic inequalities are justified only if they benefit the least advantaged." }
+          {
+            "front": "Difference Principle",
+            "back": "Rawls: social/economic inequalities are justified only if they benefit the least advantaged."
+          }
         ]
       }
     ]
@@ -284,10 +479,23 @@
         "video": "https://www.youtube.com/results?search_query=UGC+NET+Political+Science+Unit+1+2+3",
         "notes": "OBJECTIVE REVISION NOTES — NET UNITS 1–3:\n• Gramsci: 'Prison Notebooks' — Cultural Hegemony, Organic Intellectuals.\n• Hannah Arendt: 'The Human Condition', 'Origins of Totalitarianism', Banality of Evil.\n• Frantz Fanon: 'The Wretched of the Earth' (1961 — decolonization).\n• Mary Wollstonecraft: 'A Vindication of the Rights of Woman' (1792).\n• M.N. Roy: Radical Humanism | Lohia: Seven Revolutions (Sapta Kranti) & Four-Pillar State | Deendayal Upadhyaya: Integral Humanism (Ekatma Manavvad) | JP Narayan: Total Revolution (Sampoorna Kranti).",
         "quiz": [
-          { "q": "Who wrote 'A Vindication of the Rights of Woman' (1792)?", "options": ["Simone de Beauvoir", "Mary Wollstonecraft", "Hannah Arendt", "Carole Pateman"], "ans": 1, "exp": "Mary Wollstonecraft authored this foundational feminist text." }
+          {
+            "q": "Who wrote 'A Vindication of the Rights of Woman' (1792)?",
+            "options": [
+              "Simone de Beauvoir",
+              "Mary Wollstonecraft",
+              "Hannah Arendt",
+              "Carole Pateman"
+            ],
+            "ans": 1,
+            "exp": "Mary Wollstonecraft authored this foundational feminist text."
+          }
         ],
         "flashcards": [
-          { "front": "Cultural Hegemony", "back": "Antonio Gramsci: ruling class maintains dominance through ideology and consent." }
+          {
+            "front": "Cultural Hegemony",
+            "back": "Antonio Gramsci: ruling class maintains dominance through ideology and consent."
+          }
         ]
       },
       {
@@ -297,10 +505,23 @@
         "video": "https://www.youtube.com/results?search_query=UGC+NET+Political+Science+Unit+4+5+6+7+8",
         "notes": "OBJECTIVE REVISION NOTES — NET UNITS 4–8:\n• Comparative: Almond & Verba ('Civic Culture', 1963 — Parochial, Subject, Participant); Huntington ('Political Order in Changing Societies', 1968).\n• IR: Morgenthau (Classical Realism, 1948), Kenneth Waltz (Neorealism, 1979), Keohane & Nye (Complex Interdependence), Alexander Wendt (Constructivism — 'Anarchy is what states make of it').\n• India's Foreign Policy: Panchsheel (1954), NAM (1961), Shimla Agreement (1972), Gujral Doctrine (1996 — non-reciprocity), Look East → Act East (2014).\n• Indian Politics: Rajni Kothari ('Congress System'), Yogendra Yadav ('Second Democratic Upsurge'), Granville Austin ('Seamless Web').",
         "quiz": [
-          { "q": "Who coined the phrase 'Congress System' to describe India's post-independence party system?", "options": ["Paul Brass", "Rajni Kothari", "Yogendra Yadav", "Atul Kohli"], "ans": 1, "exp": "Rajni Kothari coined the term 'Congress System' in 1964." }
+          {
+            "q": "Who coined the phrase 'Congress System' to describe India's post-independence party system?",
+            "options": [
+              "Paul Brass",
+              "Rajni Kothari",
+              "Yogendra Yadav",
+              "Atul Kohli"
+            ],
+            "ans": 1,
+            "exp": "Rajni Kothari coined the term 'Congress System' in 1964."
+          }
         ],
         "flashcards": [
-          { "front": "Constructivism in IR", "back": "Alexander Wendt: 'Anarchy is what states make of it' — norms and identities shape state behavior." }
+          {
+            "front": "Constructivism in IR",
+            "back": "Alexander Wendt: 'Anarchy is what states make of it' — norms and identities shape state behavior."
+          }
         ]
       },
       {
@@ -310,10 +531,23 @@
         "video": "https://www.youtube.com/results?search_query=UGC+NET+Political+Science+Unit+9+Public+Administration",
         "notes": "OBJECTIVE REVISION NOTES — PUBLIC ADMINISTRATION:\n• Evolution: Wilson (1887 essay — Politics-Administration Dichotomy), F.W. Taylor (Scientific Management), Max Weber (Bureaucracy — Legal-Rational authority), Henri Fayol (14 Principles), Luther Gulick (POSDCORB).\n• Human Relations: Elton Mayo (Hawthorne Studies, 1924–32), Chester Barnard ('Functions of the Executive' — Zone of Indifference), Herbert Simon (Bounded Rationality).\n• New Public Administration (Minnowbrook I, 1968 — Dwight Waldo); New Public Management (Osborne & Gaebler, 1992 — 'Reinventing Government').",
         "quiz": [
-          { "q": "Who is regarded as the father of Scientific Management?", "options": ["Max Weber", "Henri Fayol", "F.W. Taylor", "Chester Barnard"], "ans": 2, "exp": "F.W. Taylor pioneered Scientific Management principles." }
+          {
+            "q": "Who is regarded as the father of Scientific Management?",
+            "options": [
+              "Max Weber",
+              "Henri Fayol",
+              "F.W. Taylor",
+              "Chester Barnard"
+            ],
+            "ans": 2,
+            "exp": "F.W. Taylor pioneered Scientific Management principles."
+          }
         ],
         "flashcards": [
-          { "front": "POSDCORB", "back": "Luther Gulick: Planning, Organizing, Staffing, Directing, Coordinating, Reporting, Budgeting." }
+          {
+            "front": "POSDCORB",
+            "back": "Luther Gulick: Planning, Organizing, Staffing, Directing, Coordinating, Reporting, Budgeting."
+          }
         ]
       },
       {
@@ -324,12 +558,38 @@
         "video": "https://www.youtube.com/results?search_query=UGC+NET+Political+Science+Unit+10+Public+Policy+Models",
         "notes": "OBJECTIVE REVISION NOTES — PUBLIC POLICY:\n• Policy Cycle (Harold Lasswell): Agenda Setting → Formulation → Adoption → Implementation → Evaluation.\n• Key Models: Systems Model (David Easton — input/output/feedback), Rational Model (Herbert Simon — bounded rationality), Incremental Model (Charles Lindblom — 'muddling through'), Mixed Scanning (Amitai Etzioni), Garbage Can Model (Cohen, March, Olsen), Elite Model (Thomas Dye / C. Wright Mills).\n• Key Governance Acts/Bodies: RTI Act (2005), MGNREGA (2005), Lokpal & Lokayuktas Act (2013), Citizen's Charter (1997), NITI Aayog (Jan 1, 2015).",
         "quiz": [
-          { "q": "Who is associated with the 'Incremental Model' of public policy decision-making?", "options": ["Harold Lasswell", "Charles Lindblom", "Herbert Simon", "David Easton"], "ans": 1, "exp": "Charles Lindblom introduced the Incremental Model ('muddling through')." },
-          { "q": "The 'Systems Model' of public policy analysis was proposed by:", "options": ["David Easton", "Thomas Dye", "Max Weber", "Yehezkel Dror"], "ans": 0, "exp": "David Easton's input-output Systems Model views policy as a system response." }
+          {
+            "q": "Who is associated with the 'Incremental Model' of public policy decision-making?",
+            "options": [
+              "Harold Lasswell",
+              "Charles Lindblom",
+              "Herbert Simon",
+              "David Easton"
+            ],
+            "ans": 1,
+            "exp": "Charles Lindblom introduced the Incremental Model ('muddling through')."
+          },
+          {
+            "q": "The 'Systems Model' of public policy analysis was proposed by:",
+            "options": [
+              "David Easton",
+              "Thomas Dye",
+              "Max Weber",
+              "Yehezkel Dror"
+            ],
+            "ans": 0,
+            "exp": "David Easton's input-output Systems Model views policy as a system response."
+          }
         ],
         "flashcards": [
-          { "front": "Mixed Scanning Model", "back": "Amitai Etzioni — combines Rational (big-picture) and Incremental (detailed step-by-step) approaches." },
-          { "front": "Incremental Model", "back": "Charles Lindblom — small, gradual adjustments from existing policies ('muddling through')." }
+          {
+            "front": "Mixed Scanning Model",
+            "back": "Amitai Etzioni — combines Rational (big-picture) and Incremental (detailed step-by-step) approaches."
+          },
+          {
+            "front": "Incremental Model",
+            "back": "Charles Lindblom — small, gradual adjustments from existing policies ('muddling through')."
+          }
         ]
       }
     ]
