@@ -682,4 +682,41 @@
     init();
   </script>
 </body>
-</html>
+</html>   <!-- === POLIPREP HUB: BUILT-IN TOPIC NOTES ADD-ON (NO NEED TO DELETE OLD CODE) === -->
+<script>
+  (function () {
+    // Wait until your existing app finishes loading data.json
+    const _origNormalize = window.normalizeData;
+    window.normalizeData = function (raw) {
+      const normalized = _origNormalize(raw);
+      const arr = Array.isArray(raw) ? raw : (raw.exams || raw.courses || []);
+      normalized.forEach((course, ci) => {
+        const rawTopics = arr[ci]?.topics || arr[ci]?.units || arr[ci]?.items || arr[ci]?.notes || arr[ci]?.chapters || [];
+        course.topics.forEach((topic, ti) => {
+          topic.notes = rawTopics[ti]?.notes || '';
+        });
+      });
+      return normalized;
+    };
+
+    // Opens built-in summary notes inside the existing Syllabus Reader modal
+    window.openTopicNotes = function (cIdx, tIdx) {
+      const t = courses[cIdx]?.topics[tIdx];
+      if (!t || !t.notes) return;
+      document.getElementById('syllabusTitle').textContent = `Notes: ${t.title}`;
+      document.getElementById('syllabusContent').textContent = t.notes;
+      document.getElementById('syllabusModal').classList.add('open');
+    };
+
+    // Automatically injects the "Notes" button next to Quiz/Cards/Read
+    const _origTopicRowHtml = window.topicRowHtml;
+    window.topicRowHtml = function (cIdx, tIdx) {
+      const html = _origTopicRowHtml(cIdx, tIdx);
+      const t = courses[cIdx]?.topics[tIdx];
+      if (!t || !t.notes) return html;
+      const btn = `<button class="open-btn secondary" onclick="openTopicNotes(${cIdx},${tIdx})">Notes</button>`;
+      return html.replace('<div class="topic-actions">', `<div class="topic-actions">${btn}`);
+    };
+  })();
+</script>
+<!-- === END ADD-ON === -->
