@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PoliPrep Hub — Exams & Syllabus</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --surface-soft: #eef2ff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #4f46e5;
+      --primary-soft: #eef2ff;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.05), 0 6px 18px rgba(15, 23, 42, 0.04);
+    }
+    body.dark {
+      --bg: #0b1120;
+      --surface: #131c31;
+      --surface-soft: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #25324a;
+      --primary-soft: rgba(79, 70, 229, 0.22);
+      --shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 48px; transition: background 0.2s, color 0.2s; }
+
+    /* Header */
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .topbar-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #4f46e5, #6366f1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 1.15rem;
+    }
+    .brand h1 { font-size: 1rem; font-weight: 700; line-height: 1.2; }
+    .brand p { font-size: 0.7rem; font-weight: 600; color: var(--primary); }
+    .header-actions { display: flex; align-items: center; gap: 8px; }
+    .pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+    }
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    main { max-width: 980px; margin: 0 auto; padding: 24px 16px; }
+
+    /* Home Screen */
+    .home-header { margin-bottom: 20px; }
+    .home-header h2 { font-size: 1.45rem; font-weight: 700; margin-bottom: 4px; }
+    .home-header p { font-size: 0.9rem; color: var(--muted); }
+
+    .exam-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    .exam-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: transform 0.15s, border-color 0.15s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 136px;
+    }
+    .exam-card:hover { transform: translateY(-2px); border-color: var(--primary); }
+    .exam-emoji {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--primary-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      margin-bottom: 12px;
+    }
+    .exam-card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 4px; }
+    .exam-card p { font-size: 0.8rem; color: var(--muted); line-height: 1.4; }
+    .exam-meta {
+      margin-top: 12px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    /* Exam Detail View */
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 16px;
+    }
+    .back-btn:hover { border-color: var(--primary); color: var(--primary); }
+
+    .detail-banner {
+      background: linear-gradient(110deg, #3730a3 0%, #4f46e5 60%, #6d28d9 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+    }
+    .detail-banner h2 { font-size: 1.4rem; margin-bottom: 4px; }
+    .detail-banner p { font-size: 0.88rem; color: rgba(255, 255, 255, 0.88); }
+
+    .topic-list { display: flex; flex-direction: column; gap: 10px; }
+    .topic-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: border-color 0.15s;
+    }
+    .topic-item:hover { border-color: var(--primary); }
+    .topic-item.syllabus-card { border-left: 4px solid var(--primary); }
+    .topic-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .topic-left { display: flex; align-items: center; gap: 12px; }
+    .topic-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .topic-title { font-size: 0.96rem; font-weight: 600; }
+    .topic-status {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--bg);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    .topic-status.ready {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: transparent;
+    }
+    .topic-body {
+      display: none;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+    .topic-item.open .topic-body { display: block; }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" onclick="showHome()">
+        <div class="brand-icon">🏛️</div>
+        <div>
+          <h1>PoliPrep Hub</h1>
+          <p>Exams • Syllabus • Notes</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="pill" id="lang-toggle">文A EN / हिं</button>
+        <button class="icon-btn" id="theme-toggle" title="Dark Mode">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HOME SCREEN -->
+    <section id="home-view">
+      <div class="home-header">
+        <h2 id="home-title">Select Your Exam</h2>
+        <p id="home-sub">Choose an exam to view its Syllabus and topic-wise study modules.</p>
+      </div>
+      <div class="exam-grid" id="exam-grid"></div>
+    </section>
+
+    <!-- EXAM DETAIL VIEW -->
+    <section id="detail-view" style="display:none;">
+      <button class="back-btn" onclick="showHome()" id="back-btn">← Back to Exams</button>
+      <div class="detail-banner">
+        <h2 id="detail-title"></h2>
+        <p id="detail-desc"></p>
+      </div>
+      <div class="topic-list" id="topic-list"></div>
+    </section>
+  </main>
+
+  <script>
+    let lang = 'en';
+    let currentExamId = null;
+
+    // Easy to edit later: add notes/PDF links/MCQs inside each topic's `content`
+    const exams = [
+      {
+        id: 'upsc',
+        emoji: '🇮🇳',
+        en: { name: 'UPSC CSE', desc: 'Prelims, Mains & Optional roadmap' },
+        hi: { name: 'UPSC CSE', desc: 'प्रारंभिक, मुख्य एवं वैकल्पिक विषय' },
+        topics: [
+          { en: 'Syllabus (Prelims & Mains)', hi: 'पाठ्यक्रम (प्रारंभिक एवं मुख्य)', ready: true, content: 'Topic 1 is reserved for the complete UPSC CSE syllabus. Add your syllabus text, PDF link, or checklist here.' },
+          { en: 'Indian Polity & Constitution', hi: 'भारतीय राजव्यवस्था एवं संविधान', ready: false, content: '' },
+          { en: 'Modern Indian History', hi: 'आधुनिक भारतीय इतिहास', ready: false, content: '' },
+          { en: 'Indian Economy', hi: 'भारतीय अर्थव्यवस्था', ready: false, content: '' },
+          { en: 'Geography & Environment', hi: 'भूगोल एवं पर्यावरण', ready: false, content: '' },
+          { en: 'Science & Technology', hi: 'विज्ञान एवं प्रौद्योगिकी', ready: false, content: '' },
+          { en: 'Current Affairs & Ethics', hi: 'समसामयिकी एवं नीतिशास्त्र', ready: false, content: '' }
+        ]
+      },
+      {
+        id: 'uppcs',
+        emoji: '🏛️',
+        en: { name: 'UP PCS', desc: 'UPPSC Prelims, Mains & UP Special' },
+        hi: { name: 'UP PCS', desc: 'UPPSC प्रारंभिक, मुख्य एवं यूपी स्पेशल' },
+        topics: [
+          { en: 'Syllabus (UPPSC)', hi: 'पाठ्यक्रम (UPPSC)', ready: true, content: 'Topic 1 is reserved for the complete UP PCS syllabus.' },
+          { en: 'UP Special GK', hi: 'उत्तर प्रदेश विशेष सामान्य ज्ञान', ready: false, content: '' },
+          { en: 'Indian Polity & Governance', hi: 'भारतीय राजव्यवस्था एवं शासन', ready: false, content: '' },
+          { en: 'History of India & UP', hi: 'भारत एवं यूपी का इतिहास', ready: false, content: '' },
+          { en: 'Economy & Budget', hi: 'अर्थव्यवस्था एवं बजट', ready: false, content: '' },
+          { en: 'Geography & Agriculture', hi: 'भूगोल एवं कृषि', ready: false, content: '' }
+        ]
+      },
+      {
+        id: 'cuetpg',
+        emoji: '🎓',
+        en: { name: 'CUET PG', desc: 'M.A. Political Science entrance' },
+        hi: { name: 'CUET PG', desc: 'एम.ए. राजनीति विज्ञान प्रवेश परीक्षा' },
+        topics: [
+          { en: 'Syllabus (HUQP18)', hi: 'पाठ्यक्रम (HUQP18)', ready: true, content: 'Topic 1 is reserved for the complete CUET PG Political Science syllabus.' },
+          { en: 'Western Political Philosophy', hi: 'पाश्चात्य राजनीतिक दर्शन', ready: false, content: '' },
+          { en: 'Modern Indian Political Thought', hi: 'आधुनिक भारतीय राजनीतिक चिंतन', ready: false, content: '' },
+          { en: 'Political Theory', hi: 'राजनीतिक सिद्धांत', ready: false, content: '' },
+          { en: 'International Relations', hi: 'अंतर्राष्ट्रीय संबंध', ready: false, content: '' },
+          { en: 'Indian Government & Politics', hi: 'भारतीय शासन एवं राजनीति', ready: false, content: '' },
+          { en: 'Comparative Government & Politics', hi: 'तुलनात्मक शासन एवं राजनीति', ready: false, content: '' },
+          { en: 'Public Policies in India', hi: 'भारत में लोक नीतियाँ', ready: false, content: '' }
+        ]
+      },
+      {
+        id: 'polsci',
+        emoji: '⚖️',
+        en: { name: 'Political Science', desc: 'Core PSIR concepts, thinkers & theories' },
+        hi: { name: 'राजनीति विज्ञान', desc: 'प्रमुख विचारक, सिद्धांत एवं अवधारणाएँ' },
+        topics: [
+          { en: 'Syllabus (Core Political Science)', hi: 'पाठ्यक्रम (राजनीति विज्ञान)', ready: true, content: 'Topic 1 is reserved for the master Political Science / PSIR syllabus.' },
+          { en: 'Political Theory & Ideologies', hi: 'राजनीतिक सिद्धांत एवं विचारधाराएँ', ready: false, content: '' },
+          { en: 'Western Political Thinkers', hi: 'पाश्चात्य राजनीतिक विचारक', ready: false, content: '' },
+          { en: 'Indian Political Thinkers', hi: 'भारतीय राजनीतिक विचारक', ready: false, content: '' },
+          { en: 'Indian Constitution & Politics', hi: 'भारतीय संविधान एवं राजनीति', ready: false, content: '' },
+          { en: 'Comparative Politics', hi: 'तुलनात्मक राजनीति', ready: false, content: '' },
+          { en: 'International Relations & Foreign Policy', hi: 'अंतर्राष्ट्रीय संबंध एवं विदेश नीति', ready: false, content: '' }
+        ]
+      },
+      {
+        id: 'netjrf',
+        emoji: '📚',
+        en: { name: 'UGC NET / JRF', desc: 'Paper 1 & Paper 2 Political Science' },
+        hi: { name: 'UGC NET / JRF', desc: 'पेपर 1 एवं पेपर 2 राजनीति विज्ञान' },
+        topics: [
+          { en: 'Syllabus (Units 1 to 10)', hi: 'पाठ्यक्रम (इकाई 1 से 10)', ready: true, content: 'Topic 1 is reserved for the complete UGC NET/JRF Political Science syllabus.' },
+          { en: 'Unit 1: Political Theory', hi: 'इकाई 1: राजनीतिक सिद्धांत', ready: false, content: '' },
+          { en: 'Unit 2: Political Thought', hi: 'इकाई 2: राजनीतिक चिंतन', ready: false, content: '' },
+          { en: 'Unit 3: Indian Political Thought', hi: 'इकाई 3: भारतीय राजनीतिक चिंतन', ready: false, content: '' },
+          { en: 'Unit 4: Comparative Political Analysis', hi: 'इकाई 4: तुलनात्मक राजनीतिक विश्लेषण', ready: false, content: '' },
+          { en: 'Unit 5: International Relations', hi: 'इकाई 5: अंतर्राष्ट्रीय संबंध', ready: false, content: '' },
+          { en: 'Unit 6: India’s Foreign Policy', hi: 'इकाई 6: भारत की विदेश नीति', ready: false, content: '' },
+          { en: 'Unit 7: Political Institutions in India', hi: 'इकाई 7: भारत में राजनीतिक संस्थाएँ', ready: false, content: '' },
+          { en: 'Unit 8: Political Processes in India', hi: 'इकाई 8: भारत में राजनीतिक प्रक्रियाएँ', ready: false, content: '' },
+          { en: 'Unit 9: Public Administration', hi: 'इकाई 9: लोक प्रशासन', ready: false, content: '' },
+          { en: 'Unit 10: Governance & Public Policy', hi: 'इकाई 10: शासन एवं लोक नीति', ready: false, content: '' }
+        ]
+      },
+      {
+        id: 'apfc',
+        emoji: '💼',
+        en: { name: 'APFC / EO', desc: 'UPSC EPFO APFC & EO/AO prep' },
+        hi: { name: 'APFC / EO', desc: 'UPSC EPFO APFC एवं EO/AO तैयारी' },
+        topics: [
+          { en: 'Syllabus (APFC & EO/AO)', hi: 'पाठ्यक्रम (APFC एवं EO/AO)', ready: true, content: 'Topic 1 is reserved for the complete UPSC EPFO APFC & EO/AO syllabus.' },
+          { en: 'Industrial Relations & Labour Laws', hi: 'औद्योगिक संबंध एवं श्रम कानून', ready: false, content: '' },
+          { en: 'Social Security in India', hi: 'भारत में सामाजिक सुरक्षा', ready: false, content: '' },
+          { en: 'General Accounting Principles', hi: 'सामान्य लेखा सिद्धांत', ready: false, content: '' },
+          { en: 'Indian Polity & Economy', hi: 'भारतीय राजव्यवस्था एवं अर्थव्यवस्था', ready: false, content: '' },
+          { en: 'General English & Quantitative Aptitude', hi: 'सामान्य अंग्रेजी एवं गणित', ready: false, content: '' }
+        ]
+      },
+      {
+        id: 'gs',
+        emoji: '🌍',
+        en: { name: 'General Studies (GS)', desc: 'Common GS foundation for all exams' },
+        hi: { name: 'सामान्य अध्ययन (GS)', desc: 'सभी परीक्षाओं के लिए संयुक्त GS' },
+        topics: [
+          { en: 'Syllabus (Common GS)', hi: 'पाठ्यक्रम (सामान्य अध्ययन)', ready: true, content: 'Topic 1 is reserved for the common General Studies syllabus.' },
+          { en: 'History (Ancient, Medieval, Modern)', hi: 'इतिहास (प्राचीन, मध्यकालीन, आधुनिक)', ready: false, content: '' },
+          { en: 'Geography (India & World)', hi: 'भूगोल (भारत एवं विश्व)', ready: false, content: '' },
+          { en: 'Indian Polity', hi: 'भारतीय राजव्यवस्था', ready: false, content: '' },
+          { en: 'Indian Economy', hi: 'भारतीय अर्थव्यवस्था', ready: false, content: '' },
+          { en: 'General Science & Environment', hi: 'सामान्य विज्ञान एवं पर्यावरण', ready: false, content: '' }
+        ]
+      }
+    ];
+
+    function renderHome() {
+      document.getElementById('home-title').textContent = lang === 'en' ? 'Select Your Exam' : 'अपनी परीक्षा चुनें';
+      document.getElementById('home-sub').textContent = lang === 'en'
+        ? 'Choose an exam to view its Syllabus and topic-wise study modules.'
+        : 'पाठ्यक्रम और विषय-वार अध्ययन सामग्री देखने के लिए परीक्षा चुनें।';
+
+      const grid = document.getElementById('exam-grid');
+      grid.innerHTML = exams.map(ex => `
+        <div class="exam-card" onclick="openExam('${ex.id}')">
+          <div>
+            <div class="exam-emoji">${ex.emoji}</div>
+            <h3>${ex[lang].name}</h3>
+            <p>${ex[lang].desc}</p>
+          </div>
+          <div class="exam-meta">${ex.topics.length} ${lang === 'en' ? 'Topics →' : 'विषय →'}</div>
+        </div>
+      `).join('');
+    }
+
+    function openExam(id) {
+      currentExamId = id;
+      const ex = exams.find(e => e.id === id);
+      if (!ex) return;
+
+      document.getElementById('home-view').style.display = 'none';
+      document.getElementById('detail-view').style.display = 'block';
+      document.getElementById('back-btn').textContent = lang === 'en' ? '← Back to Exams' : '← परीक्षा सूची पर लौटें';
+      document.getElementById('detail-title').textContent = `${ex.emoji} ${ex[lang].name}`;
+      document.getElementById('detail-desc').textContent = ex[lang].desc;
+
+      const list = document.getElementById('topic-list');
+      list.innerHTML = ex.topics.map((t, idx) => {
+        const isSyl = idx === 0;
+        const statusText = t.content
+          ? (lang === 'en' ? 'Tap to view' : 'देखने के लिए टैप करें')
+          : (lang === 'en' ? 'Upload later' : 'बाद में अपलोड');
+        const bodyText = t.content
+          ? t.content
+          : (lang === 'en'
+              ? 'No content uploaded yet. You can add notes, PDF links, or MCQs for this topic later.'
+              : 'अभी सामग्री अपलोड नहीं की गई है। आप बाद में इस विषय के नोट्स, PDF या MCQ जोड़ सकते हैं।');
+
+        return `
+          <div class="topic-item ${isSyl ? 'syllabus-card' : ''}" onclick="this.classList.toggle('open')">
+            <div class="topic-top">
+              <div class="topic-left">
+                <div class="topic-num">${idx + 1}</div>
+                <div class="topic-title">${t[lang]}</div>
+              </div>
+              <span class="topic-status ${t.content ? 'ready' : ''}">${statusText}</span>
+            </div>
+            <div class="topic-body">${bodyText}</div>
+          </div>
+        `;
+      }).join('');
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showHome() {
+      currentExamId = null;
+      document.getElementById('detail-view').style.display = 'none';
+      document.getElementById('home-view').style.display = 'block';
+      renderHome();
+    }
+
+    document.getElementById('lang-toggle').onclick = () => {
+      lang = lang === 'en' ? 'hi' : 'en';
+      if (currentExamId) openExam(currentExamId);
+      else renderHome();
+    };
+
+    document.getElementById('theme-toggle').onclick = () => {
+      document.body.classList.toggle('dark');
+      document.getElementById('theme-toggle').textContent = document.body.classList.contains('dark') ? '☀️' : '🌙';
+    };
+
+    renderHome();
+  </script>
+</body>
+</html>
