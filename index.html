@@ -1,1 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PoliPrep Hub — GS & Political Science</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-hover: #273549;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-dark: #0284c7;
+      --success: #22c55e;
+      --danger: #ef4444;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 40px; }
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    header h1 { font-size: 1.15rem; font-weight: 700; color: var(--accent); }
+    header p { font-size: 0.72rem; color: var(--muted); }
+    .lang-btn {
+      background: var(--accent-dark);
+      color: #fff;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    nav {
+      display: flex;
+      gap: 6px;
+      padding: 12px 16px;
+      overflow-x: auto;
+      border-bottom: 1px solid var(--border);
+    }
+    .tab-btn {
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .tab-btn.active { background: var(--accent); color: #0f172a; border-color: var(--accent); }
+    main { max-width: 720px; margin: 0 auto; padding: 16px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .section { display: none; }
+    .section.active { display: block; }
+    h2 { font-size: 1.05rem; margin-bottom: 10px; color: var(--text); }
+    .badge {
+      display: inline-block;
+      background: #0c4a6e;
+      color: #7dd3fc;
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-right: 6px;
+      margin-bottom: 6px;
+    }
+    .option-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-top: 8px;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .option-btn:hover { background: var(--card-hover); }
+    .option-btn.correct { border-color: var(--success); background: rgba(34, 197, 94, 0.15); }
+    .option-btn.wrong { border-color: var(--danger); background: rgba(239, 68, 68, 0.15); }
+    .btn {
+      background: var(--accent);
+      color: #0f172a;
+      border: none;
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    .score-bar {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .explanation {
+      margin-top: 10px;
+      padding: 10px;
+      background: var(--bg);
+      border-left: 3px solid var(--accent);
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      border-radius: 4px;
+      display: none;
+    }
+    .flashcard {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px 18px;
+      text-align: center;
+      cursor: pointer;
+      min-height: 160px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+    .flashcard small { color: var(--accent); margin-bottom: 8px; font-size: 0.75rem; text-transform: uppercase; }
+    .flashcard p { font-size: 1rem; line-height: 1.5; }
+    .syllabus-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+    .syllabus-item:last-child { border-bottom: none; }
+    .syllabus-item input { width: 18px; height: 18px; accent-color: var(--accent); cursor: pointer; }
+    .progress-wrap { background: var(--bg); border-radius: 999px; height: 10px; overflow: hidden; margin-top: 8px; }
+    .progress-bar { background: var(--accent); height: 100%; width: 0%; transition: width 0.25s ease; }
+  </style>
+</head>
+<body>
 
+  <header>
+    <div>
+      <h1 id="app-title">PoliPrep Hub</h1>
+      <p id="app-sub">UPSC • PCS • CUET PG • UGC NET • APFC</p>
+    </div>
+    <button class="lang-btn" id="lang-toggle">हिंदी / EN</button>
+  </header>
+
+  <nav>
+    <button class="tab-btn active" data-tab="quiz">📝 MCQ Practice</button>
+    <button class="tab-btn" data-tab="flashcards">⚡ Flashcards</button>
+    <button class="tab-btn" data-tab="syllabus">📚 Syllabus Tracker</button>
+  </nav>
+
+  <main>
+    <!-- MCQ SECTION -->
+    <section id="quiz" class="section active">
+      <div class="card">
+        <div class="score-bar">
+          <span id="q-counter">Question 1 / 3</span>
+          <span id="q-score">Score: 0.00 (+2 / -0.66)</span>
+        </div>
+        <div id="q-tags"></div>
+        <h2 id="q-text"></h2>
+        <div id="q-options"></div>
+        <div class="explanation" id="q-exp"></div>
+        <button class="btn" id="next-q">Next Question →</button>
+      </div>
+    </section>
+
+    <!-- FLASHCARDS SECTION -->
+    <section id="flashcards" class="section">
+      <div class="card">
+        <div class="score-bar">
+          <span id="fc-counter">Card 1 / 3</span>
+          <span>Tap card to flip</span>
+        </div>
+        <div class="flashcard" id="fc-box">
+          <small id="fc-label">Question / Concept</small>
+          <p id="fc-content"></p>
+        </div>
+        <div style="display:flex; justify-content:space-between; margin-top:10px;">
+          <button class="btn" id="prev-fc">← Prev</button>
+          <button class="btn" id="next-fc">Next →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SYLLABUS SECTION -->
+    <section id="syllabus" class="section">
+      <div class="card">
+        <h2 id="syl-title">Cross-Exam Syllabus Tracker</h2>
+        <p style="font-size:0.85rem; color:var(--muted);" id="syl-stats">0 / 6 completed (0%)</p>
+        <div class="progress-wrap"><div class="progress-bar" id="syl-bar"></div></div>
+        <div id="syl-list" style="margin-top:12px;"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    let lang = 'en';
+
+    const mcqs = [
+      {
+        tags: ['UPSC Prelims', 'UGC NET', 'Polity'],
+        en: {
+          q: 'Which Article of the Indian Constitution provides for the Right to Constitutional Remedies?',
+          opts: ['Article 19', 'Article 21', 'Article 32', 'Article 226'],
+          exp: 'Article 32 empowers citizens to approach the Supreme Court directly for enforcement of Fundamental Rights. Dr. B.R. Ambedkar called it the "heart and soul" of the Constitution.'
+        },
+        hi: {
+          q: 'भारतीय संविधान का कौन सा अनुच्छेद संवैधानिक उपचारों का अधिकार प्रदान करता है?',
+          opts: ['अनुच्छेद 19', 'अनुच्छेद 21', 'अनुच्छेद 32', 'अनुच्छेद 226'],
+          exp: 'अनुच्छेद 32 नागरिकों को मौलिक अधिकारों के प्रवर्तन के लिए सीधे सर्वोच्च न्यायालय जाने का अधिकार देता है। डॉ. बी.आर. अम्बेडकर ने इसे संविधान का "हृदय और आत्मा" कहा था।'
+        },
+        ans: 2
+      },
+      {
+        tags: ['CUET PG', 'UGC NET', 'PSIR'],
+        en: {
+          q: 'Who wrote the classic political theory book "A Theory of Justice" (1971)?',
+          opts: ['Robert Nozick', 'John Rawls', 'Isaiah Berlin', 'Amartya Sen'],
+          exp: 'John Rawls introduced the "Veil of Ignorance" and the "Difference Principle" in A Theory of Justice (1971).'
+        },
+        hi: {
+          q: 'प्रसिद्ध राजनीतिक सिद्धांत पुस्तक "अ थ्योरी ऑफ जस्टिस" (1971) किसने लिखी है?',
+          opts: ['रॉबर्ट नोज़िक', 'जॉन रॉल्स', 'आइज़ैक बर्लिन', 'अमर्त्य सेन'],
+          exp: 'जॉन रॉल्स ने अपनी पुस्तक A Theory of Justice (1971) में "अज्ञानता के पर्दे" (Veil of Ignorance) और "भेद सिद्धांत" (Difference Principle) का प्रतिपादन किया।'
+        },
+        ans: 1
+      },
+      {
+        tags: ['UPSC', 'PCS', 'APFC'],
+        en: {
+          q: 'Under the Indian Constitution, "Economic and Social Planning" is placed in which List?',
+          opts: ['Union List', 'State List', 'Concurrent List', 'Residuary Powers'],
+          exp: 'Entry 20 of the Concurrent List (Seventh Schedule) covers Economic and Social Planning.'
+        },
+        hi: {
+          q: 'भारतीय संविधान के अंतर्गत "आर्थिक और सामाजिक नियोजन" किस सूची में रखा गया है?',
+          opts: ['संघ सूची', 'राज्य सूची', 'समवर्ती सूची', 'अवशिष्ट शक्तियाँ'],
+          exp: 'सातवीं अनुसूची की समवर्ती सूची की प्रविष्टि 20 में आर्थिक और सामाजिक नियोजन शामिल है।'
+        },
+        ans: 2
+      }
+    ];
+
+    const flashcards = [
+      {
+        en: { q: 'Veil of Ignorance (John Rawls)', a: 'A thought experiment where decision-makers choose principles of justice without knowing their own social status, wealth, or talents.' },
+        hi: { q: 'अज्ञानता का पर्दा (जॉन रॉल्स)', a: 'एक विचार प्रयोग जहाँ निर्णय लेने वाले अपनी सामाजिक स्थिति, संपत्ति या प्रतिभा को जाने बिना न्याय के सिद्धांतों का चुनाव करते हैं।' }
+      },
+      {
+        en: { q: 'Article 44 — Uniform Civil Code', a: 'Directive Principle of State Policy (DPSP) stating the State shall endeavour to secure a Uniform Civil Code for citizens throughout India.' },
+        hi: { q: 'अनुच्छेद 44 — समान नागरिक संहिता', a: 'राज्य के नीति निदेशक तत्व (DPSP), जिसके तहत राज्य पूरे भारत में नागरिकों के लिए एक समान नागरिक संहिता लागू करने का प्रयास करेगा।' }
+      },
+      {
+        en: { q: 'Realism in International Relations', a: 'Core assumptions: Anarchy, Statism, Survival, and Self-Help. Key thinkers: Thucydides, Morgenthau, Kenneth Waltz.' },
+        hi: { q: 'अंतर्राष्ट्रीय संबंधों में यथार्थवाद', a: 'मुख्य मान्यताएँ: अराजकता, राज्य-केंद्रितता, अस्तित्व और आत्म-सहायता। प्रमुख विचारक: थ्यूसीडाइड्स, मॉर्गेन्थाऊ, केनेथ वॉल्ट्ज़।' }
+      }
+    ];
+
+    const syllabusItems = [
+      { id: 's1', en: 'Western Political Thought (Plato to Marx)', hi: 'पाश्चात्य राजनीतिक चिंतन (प्लेटो से मार्क्स)' },
+      { id: 's2', en: 'Indian Constitution & Fundamental Rights', hi: 'भारतीय संविधान और मौलिक अधिकार' },
+      { id: 's3', en: 'International Relations Theories', hi: 'अंतर्राष्ट्रीय संबंध के सिद्धांत' },
+      { id: 's4', en: 'Public Administration & Governance', hi: 'लोक प्रशासन एवं शासन' },
+      { id: 's5', en: 'Indian Economy & Social Security (APFC)', hi: 'भारतीय अर्थव्यवस्था और सामाजिक सुरक्षा' },
+      { id: 's6', en: 'Comparative Politics & Electoral Systems', hi: 'तुलनात्मक राजनीति और निर्वाचन प्रणाली' }
+    ];
+
+    let qIdx = 0, score = 0, answered = false;
+    let fcIdx = 0, fcFlipped = false;
+
+    function renderQuiz() {
+      const item = mcqs[qIdx];
+      const data = item[lang];
+      document.getElementById('q-counter').textContent = (lang === 'en' ? 'Question ' : 'प्रश्न ') + (qIdx + 1) + ' / ' + mcqs.length;
+      document.getElementById('q-score').textContent = (lang === 'en' ? 'Score: ' : 'स्कोर: ') + score.toFixed(2) + ' (+2 / -0.66)';
+      document.getElementById('q-tags').innerHTML = item.tags.map(t => `<span class="badge">${t}</span>`).join('');
+      document.getElementById('q-text').textContent = data.q;
+      const optBox = document.getElementById('q-options');
+      optBox.innerHTML = '';
+      data.opts.forEach((opt, i) => {
+        const b = document.createElement('button');
+        b.className = 'option-btn';
+        b.textContent = opt;
+        b.onclick = () => checkAnswer(i, b);
+        optBox.appendChild(b);
+      });
+      const exp = document.getElementById('q-exp');
+      exp.style.display = 'none';
+      exp.textContent = data.exp;
+      answered = false;
+    }
+
+    function checkAnswer(i, btn) {
+      if (answered) return;
+      answered = true;
+      const correctIdx = mcqs[qIdx].ans;
+      const buttons = document.querySelectorAll('#q-options .option-btn');
+      if (i === correctIdx) {
+        btn.classList.add('correct');
+        score += 2;
+      } else {
+        btn.classList.add('wrong');
+        buttons[correctIdx].classList.add('correct');
+        score -= 0.66;
+      }
+      document.getElementById('q-score').textContent = (lang === 'en' ? 'Score: ' : 'स्कोर: ') + score.toFixed(2) + ' (+2 / -0.66)';
+      document.getElementById('q-exp').style.display = 'block';
+    }
+
+    document.getElementById('next-q').onclick = () => {
+      qIdx = (qIdx + 1) % mcqs.length;
+      renderQuiz();
+    };
+
+    function renderFlashcard() {
+      const card = flashcards[fcIdx][lang];
+      document.getElementById('fc-counter').textContent = (lang === 'en' ? 'Card ' : 'कार्ड ') + (fcIdx + 1) + ' / ' + flashcards.length;
+      document.getElementById('fc-label').textContent = fcFlipped ? (lang === 'en' ? 'Answer' : 'उत्तर') : (lang === 'en' ? 'Concept' : 'अवधारणा');
+      document.getElementById('fc-content').textContent = fcFlipped ? card.a : card.q;
+    }
+
+    document.getElementById('fc-box').onclick = () => { fcFlipped = !fcFlipped; renderFlashcard(); };
+    document.getElementById('next-fc').onclick = () => { fcIdx = (fcIdx + 1) % flashcards.length; fcFlipped = false; renderFlashcard(); };
+    document.getElementById('prev-fc').onclick = () => { fcIdx = (fcIdx - 1 + flashcards.length) % flashcards.length; fcFlipped = false; renderFlashcard(); };
+
+    function renderSyllabus() {
+      const saved = JSON.parse(localStorage.getItem('poliprep_syl') || '{}');
+      const list = document.getElementById('syl-list');
+      list.innerHTML = '';
+      let done = 0;
+      syllabusItems.forEach(item => {
+        const checked = !!saved[item.id];
+        if (checked) done++;
+        const row = document.createElement('label');
+        row.className = 'syllabus-item';
+        const cb = document.createElement('input');
+        cb.type = 'checkbox';
+        cb.checked = checked;
+        cb.onchange = () => {
+          saved[item.id] = cb.checked;
+          localStorage.setItem('poliprep_syl', JSON.stringify(saved));
+          renderSyllabus();
+        };
+        const span = document.createElement('span');
+        span.textContent = item[lang];
+        row.appendChild(cb);
+        row.appendChild(span);
+        list.appendChild(row);
+      });
+      const pct = Math.round((done / syllabusItems.length) * 100);
+      document.getElementById('syl-stats').textContent = `${done} / ${syllabusItems.length} ${lang === 'en' ? 'completed' : 'पूर्ण'} (${pct}%)`;
+      document.getElementById('syl-bar').style.width = pct + '%';
+    }
+
+    document.getElementById('lang-toggle').onclick = () => {
+      lang = lang === 'en' ? 'hi' : 'en';
+      document.getElementById('syl-title').textContent = lang === 'en' ? 'Cross-Exam Syllabus Tracker' : 'संयुक्त पाठ्यक्रम ट्रैकर';
+      renderQuiz();
+      renderFlashcard();
+      renderSyllabus();
+    };
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.tab).classList.add('active');
+      };
+    });
+
+    renderQuiz();
+    renderFlashcard();
+    renderSyllabus();
+  </script>
+</body>
+</html>
