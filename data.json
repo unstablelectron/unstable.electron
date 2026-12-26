@@ -1,29 +1,484 @@
 [
   {
-    "id": "ugcnet",
-    "emoji": "📚",
-    "en": {
-      "name": "UGC NET",
-      "desc": "Political Science (Paper 2)"
-    },
-    "hi": {
-      "name": "UGC NET",
-      "desc": "राजनीति विज्ञान (पेपर 2)"
-    },
+    "exam": "UPSC",
+    "icon": "🏛️",
+    "description": "Civil Services Examination — Prelims, Mains & PSIR Optional",
     "topics": [
       {
-        "en": "Unit 10: Governance & Public Policy",
-        "hi": "इकाई 10: शासन एवं लोक नीति",
-        "ready": true,
-        "pdf": "Types of Public Policy678.pdf",
-        "content": ""
+        "title": "Chapter 1: Complete Detailed Syllabus (Prelims, Mains & PSIR)",
+        "pdf": "",
+        "ready": false,
+        "syllabus": "PRELIMS:\n• GS Paper I (200 Marks): Current Events of National & International Importance, History of India & Indian National Movement, Indian & World Geography, Indian Polity & Governance, Economic & Social Development, Environment/Ecology/Biodiversity/Climate Change, General Science.\n• CSAT Paper II (200 Marks, Qualifying 33%): Comprehension, Interpersonal Skills, Logical Reasoning, Decision Making, General Mental Ability, Basic Numeracy & Data Interpretation (Class X level).\n\nMAINS:\n• Paper A & B: Qualifying Indian Language & English (300 marks each).\n• Essay Paper (250 Marks).\n• GS I (250 Marks): Indian Heritage & Culture, History & Geography of the World & Society.\n• GS II (250 Marks): Governance, Constitution, Polity, Social Justice & International Relations.\n• GS III (250 Marks): Technology, Economic Development, Biodiversity, Environment, Security & Disaster Management.\n• GS IV (250 Marks): Ethics, Integrity & Aptitude.\n• Optional (500 Marks): Political Science & International Relations (PSIR) — Paper I (Political Theory, Indian Thought, Indian Govt & Politics) & Paper II (Comparative Politics, IR, India & the World)."
       },
       {
-        "en": "Public Policy Models & Policies in India",
-        "hi": "भारत में लोक नीति के मॉडल एवं नीतियाँ",
-        "ready": true,
+        "title": "Chapter 2: Indian Heritage, Art & Culture (GS I)",
+        "pdf": "",
+        "ready": false,
+        "pyq": "Coming in a few days",
+        "video": "https://www.youtube.com/results?search_query=UPSC+Art+and+Culture+Nitin+Singhania+lecture",
+        "quiz": [
+          { "q": "Which temple architecture style is characterized by curved towers (shikhara) and no boundary walls?", "options": ["Dravida", "Nagara", "Vesara", "Kalinga"], "ans": 1, "exp": "Nagara style (North India) features curvilinear shikharas and typically lacks elaborate boundary walls or gopurams." }
+        ],
+        "flashcards": [
+          { "front": "Gandhara vs Mathura School", "back": "Gandhara: Greco-Roman influence, grey schist stone, realistic Buddha. Mathura: Indigenous, spotted red sandstone, spiritual expression." }
+        ]
+      },
+      {
+        "title": "Chapter 3: Ancient, Medieval & Modern Indian History (GS I)",
+        "pdf": "",
+        "ready": false,
+        "pyq": "Coming in a few days",
+        "video": "https://www.youtube.com/results?search_query=UPSC+Modern+Indian+History+Spectrum+complete",
+        "quiz": [
+          { "q": "The 'Safety Valve' theory is associated with the formation of which organization?", "options": ["Muslim League", "Indian National Congress", "Ghadar Party", "Swaraj Party"], "ans": 1, "exp": "Lala Lajpat Rai and others used the 'Safety Valve' theory to describe A.O. Hume's role in founding the INC in 1885." }
+        ],
+        "flashcards": [
+          { "front": "Non-Cooperation Movement (1920–22)", "back": "Launched by Gandhi; called off in Feb 1922 after the Chauri Chaura incident." }
+        ]
+      },
+      {
+        "title": "Chapter 4: Indian & World Geography + Indian Society (GS I)",
+        "pdf": "",
+        "ready": false,
+        "video": "https://www.youtube.com/results?search_query=UPSC+Geography+NCERT+complete+lecture",
+        "quiz": [
+          { "q": "Which layer of the atmosphere contains the ozone layer?", "options": ["Troposphere", "Stratosphere", "Mesosphere", "Thermosphere"], "ans": 1, "exp": "The ozone layer is concentrated in the lower portion of the Stratosphere." }
+        ],
+        "flashcards": [
+          { "front": "El Niño", "back": "Unusual warming of surface waters in the eastern tropical Pacific Ocean, often weakening the Indian Monsoon." }
+        ]
+      },
+      {
+        "title": "Chapter 5: Indian Polity, Constitution & Governance (GS II)",
+        "pdf": "",
+        "ready": false,
+        "pyq": "Coming in a few days",
+        "video": "https://www.youtube.com/results?search_query=UPSC+Indian+Polity+Laxmikanth+lecture",
+        "quiz": [
+          { "q": "Which Article empowers the President to proclaim a Financial Emergency?", "options": ["Article 352", "Article 356", "Article 360", "Article 368"], "ans": 2, "exp": "Article 360 deals with Financial Emergency (never invoked in India so far)." }
+        ],
+        "flashcards": [
+          { "front": "Basic Structure Doctrine", "back": "Kesavananda Bharati v. State of Kerala (1973) — Parliament cannot alter the Constitution's basic structure." }
+        ]
+      },
+      {
+        "title": "Chapter 6: International Relations & PSIR (GS II & Optional)",
+        "pdf": "",
+        "ready": false,
+        "video": "https://www.youtube.com/results?search_query=UPSC+PSIR+International+Relations+lecture",
+        "quiz": [
+          { "q": "Who is considered the father of Classical Realism in International Relations?", "options": ["Kenneth Waltz", "Hans Morgenthau", "Robert Keohane", "Alexander Wendt"], "ans": 1, "exp": "Hans Morgenthau wrote 'Politics Among Nations' (1948), outlining the six principles of political realism." }
+        ],
+        "flashcards": [
+          { "front": "NAM (Non-Aligned Movement)", "back": "Founded at Belgrade (1961) by Nehru, Nasser, Tito, Sukarno, and Nkrumah." }
+        ]
+      },
+      {
+        "title": "Chapter 7: Indian Economy, Budget & Agriculture (GS III)",
+        "pdf": "",
+        "ready": false,
+        "video": "https://www.youtube.com/results?search_query=UPSC+Indian+Economy+complete+lecture",
+        "quiz": [
+          { "q": "Which committee recommended the setting up of the Monetary Policy Committee (MPC)?", "options": ["Narasimham Committee", "Urjit Patel Committee", "Kelkar Committee", "Sarkaria Committee"], "ans": 1, "exp": "The Urjit Patel Committee (2014) recommended inflation targeting and the creation of the MPC." }
+        ],
+        "flashcards": [
+          { "front": "FRBM Act, 2003", "back": "Fiscal Responsibility and Budget Management Act aimed at reducing fiscal deficit and ensuring macroeconomic stability." }
+        ]
+      },
+      {
+        "title": "Chapter 8: Environment, Ecology, Sci-Tech & Security (GS III)",
+        "pdf": "",
+        "ready": false,
+        "video": "https://www.youtube.com/results?search_query=UPSC+Environment+and+Ecology+lecture",
+        "quiz": [
+          { "q": "In which year was the Wildlife (Protection) Act enacted in India?", "options": ["1972", "1980", "1986", "2002"], "ans": 0, "exp": "The Wildlife (Protection) Act was enacted in 1972." }
+        ],
+        "flashcards": [
+          { "front": "Paris Agreement (2015)", "back": "Global treaty to limit global warming well below 2°C, preferably to 1.5°C, compared to pre-industrial levels." }
+        ]
+      },
+      {
+        "title": "Chapter 9: Ethics, Integrity & Aptitude (GS IV)",
+        "pdf": "",
+        "ready": false,
+        "video": "https://www.youtube.com/results?search_query=UPSC+GS+4+Ethics+Integrity+Aptitude+lecture",
+        "quiz": [
+          { "q": "The Seven Principles of Public Life were recommended by which committee?", "options": ["Nolan Committee", "Punchhi Committee", "2nd ARC", "Hota Committee"], "ans": 0, "exp": "The Nolan Committee (UK, 1995) listed Selflessness, Integrity, Objectivity, Accountability, Openness, Honesty, and Leadership." }
+        ],
+        "flashcards": [
+          { "front": "Emotional Intelligence (EI)", "back": "Ability to recognize, understand, and manage one's own emotions and influence the emotions of others." }
+        ]
+      }
+    ]
+  },
+  {
+    "exam": "UP PCS",
+    "icon": "⚖️",
+    "description": "Uttar Pradesh Provincial Civil Services — Prelims, Mains & UP Special",
+    "topics": [
+      {
+        "title": "Chapter 1: Complete Detailed Syllabus (UP PCS)",
+        "pdf": "",
+        "ready": false,
+        "syllabus": "PRELIMS:\n• GS Paper I (200 Marks, 150 Qs): Current Events, History of India & National Movement, Indian & World Geography, Indian Polity & Governance, Economic & Social Development, Environment/Ecology, General Science.\n• CSAT Paper II (200 Marks, Qualifying 33%): Comprehension, Interpersonal Skills, Logical Reasoning, Analytical Ability, General Mental Ability, Elementary Math, General English & Hindi.\n\nMAINS (Descriptive):\n• General Hindi (150 Marks) & Essay (150 Marks)\n• GS I–IV (200 Marks each): Same core pillars as UPSC.\n• GS V (200 Marks — UP Special): History, Civilization, Culture, Ancient Cities, Architecture, Freedom Struggle, Polity, Governance, Local Self-Govt, Internal Security & Law-Order of UP.\n• GS VI (200 Marks — UP Special): UP Economy, Budget, Welfare Schemes, Agriculture, Industry, Geography, Rivers, Wildlife, Environment, Energy & Science-Tech in UP."
+      },
+      {
+        "title": "Chapter 2: UP Special — History, Polity & Governance (GS V)",
+        "pdf": "",
+        "ready": false,
+        "pyq": "Coming in a few days",
+        "video": "https://www.youtube.com/results?search_query=UPPCS+GS+Paper+5+UP+Special+lecture",
+        "quiz": [
+          { "q": "How many Lok Sabha and Rajya Sabha seats does Uttar Pradesh have?", "options": ["75 and 30", "80 and 31", "82 and 32", "78 and 29"], "ans": 1, "exp": "Uttar Pradesh has 80 Lok Sabha seats and 31 Rajya Sabha seats." }
+        ],
+        "flashcards": [
+          { "front": "UP Districts & Divisions", "back": "75 districts organized into 18 administrative divisions." }
+        ]
+      },
+      {
+        "title": "Chapter 3: UP Special — Economy, Geography & Schemes (GS VI)",
+        "pdf": "",
+        "ready": false,
+        "pyq": "Coming in a few days",
+        "video": "https://www.youtube.com/results?search_query=UPPCS+GS+Paper+6+UP+Economy+Geography",
+        "quiz": [
+          { "q": "Which initiative of UP promotes unique local products from each of its 75 districts?", "options": ["ODOP", "PM Gati Shakti", "Make in UP", "Kanya Sumangala"], "ans": 0, "exp": "One District One Product (ODOP) focuses on traditional crafts and local industries across all 75 districts." }
+        ],
+        "flashcards": [
+          { "front": "Dudhwa National Park", "back": "Located in Lakhimpur Kheri district, UP — famous for tigers and swamp deer (Barasingha)." }
+        ]
+      },
+      {
+        "title": "Chapter 4: Indian Polity & Panchayati Raj",
+        "pdf": "",
+        "ready": false,
+        "video": "https://www.youtube.com/results?search_query=UPPCS+Indian+Polity+Ghatna+Chakra",
+        "quiz": [
+          { "q": "Which Constitutional Amendment gave constitutional status to Panchayati Raj?", "options": ["42nd", "44th", "73rd", "74th"], "ans": 2, "exp": "The 73rd Constitutional Amendment Act, 1992 added Part IX and the 11th Schedule." }
+        ],
+        "flashcards": [
+          { "front": "Article 40", "back": "Directive Principle directing the State to organize Village Panchayats." }
+        ]
+      },
+      {
+        "title": "Chapter 5: Indian History, Geography & Environment",
+        "pdf": "",
+        "ready": false,
+        "video": "https://www.youtube.com/results?search_query=UPPCS+History+Geography+Ghatna+Chakra",
+        "quiz": [
+          { "q": "The Tropic of Cancer passes through how many Indian states?", "options": ["6", "7", "8", "9"], "ans": 2, "exp": "It passes through 8 states including Gujarat, Rajasthan, MP, Chhattisgarh, Jharkhand, West Bengal, Tripura, and Mizoram." }
+        ],
+        "flashcards": [
+          { "front": "Prayagraj (Allahabad)", "back": "Located at the confluence (Sangam) of Ganga, Yamuna, and Saraswati rivers." }
+        ]
+      }
+    ]
+  },
+  {
+    "exam": "GS",
+    "icon": "🌍",
+    "description": "General Studies Foundation — Polity, History, Economy, Geo & Science",
+    "topics": [
+      {
+        "title": "Chapter 1: Complete GS Foundation Syllabus",
+        "pdf": "",
+        "ready": false,
+        "syllabus": "Complete General Studies foundation useful for UPSC, State PCS, CDS, SSC & Regulatory Exams:\n• Indian Constitution & Polity (Historical Background, Preamble, FRs, DPSP, Parliament, Judiciary, Federalism)\n• Ancient, Medieval & Modern Indian History\n• Indian & World Geography (Physical, Economic & Human)\n• Indian Economy (National Income, Banking, Inflation, Fiscal Policy, Five-Year Plans & NITI Aayog)\n• Environment, Ecology & Biodiversity\n• General Science (Physics, Chemistry, Biology — Lucent/NCERT level)\n• Static GK & Current Affairs"
+      },
+      {
+        "title": "Chapter 2: Ancient & Medieval Indian History",
+        "pdf": "",
+        "ready": false,
+        "video": "https://www.youtube.com/results?search_query=Ancient+and+Medieval+History+GS+foundation",
+        "quiz": [
+          { "q": "Who authored the ancient treatise 'Arthashastra'?", "options": ["Megasthenes", "Kautilya (Chanakya)", "Kalidasa", "Panini"], "ans": 1, "exp": "Kautilya authored the Arthashastra during the Mauryan Empire." }
+        ],
+        "flashcards": [
+          { "front": "Lothal", "back": "Major Indus Valley Civilization site in Gujarat known for its ancient dockyard." }
+        ]
+      },
+      {
+        "title": "Chapter 3: Modern India & National Movement",
+        "pdf": "",
+        "ready": false,
+        "video": "https://www.youtube.com/results?search_query=Modern+India+Freedom+Struggle+GS",
+        "quiz": [
+          { "q": "Who presided over the Lahore Session of the INC in 1929 where 'Purna Swaraj' was declared?", "options": ["Mahatma Gandhi", "Jawaharlal Nehru", "Subhas Chandra Bose", "Vallabhbhai Patel"], "ans": 1, "exp": "Jawaharlal Nehru presided over the December 1929 Lahore Session." }
+        ],
+        "flashcards": [
+          { "front": "Dandi March (1930)", "back": "240-mile march from Sabarmati Ashram to Dandi to break the British salt law." }
+        ]
+      },
+      {
+        "title": "Chapter 4: Indian Constitution & Economy Basics",
+        "pdf": "",
+        "ready": false,
+        "video": "https://www.youtube.com/results?search_query=Indian+Polity+and+Economy+basics+GS",
+        "quiz": [
+          { "q": "Which schedule of the Constitution deals with the anti-defection law?", "options": ["Eighth", "Ninth", "Tenth", "Eleventh"], "ans": 2, "exp": "The Tenth Schedule was added by the 52nd Amendment Act, 1985." }
+        ],
+        "flashcards": [
+          { "front": "GDP vs GNP", "back": "GDP counts output produced within a country's borders; GNP adds net factor income earned by nationals from abroad." }
+        ]
+      },
+      {
+        "title": "Chapter 5: General Science (Physics, Chemistry, Biology)",
+        "pdf": "",
+        "ready": false,
+        "video": "https://www.youtube.com/results?search_query=Lucent+General+Science+complete+lecture",
+        "quiz": [
+          { "q": "Which vitamin is synthesized in the human skin in the presence of sunlight?", "options": ["Vitamin A", "Vitamin B12", "Vitamin C", "Vitamin D"], "ans": 3, "exp": "Sunlight (UV-B rays) triggers Vitamin D synthesis in the skin." }
+        ],
+        "flashcards": [
+          { "front": "Mitochondria", "back": "Known as the powerhouse of the cell because it produces ATP." }
+        ]
+      }
+    ]
+  },
+  {
+    "exam": "APFC",
+    "icon": "📋",
+    "description": "UPSC EPFO Assistant Provident Fund Commissioner",
+    "topics": [
+      {
+        "title": "Chapter 1: Complete Detailed APFC Syllabus",
+        "pdf": "",
+        "ready": false,
+        "syllabus": "• General English (Grammar, Vocabulary, Comprehension)\n• Indian Culture, Heritage & Freedom Movements\n• Current Events & Developmental Issues\n• Indian Polity & Economy\n• General Accounting Principles (Basics, Double-Entry, Trial Balance, Final Accounts)\n• Industrial Relations & Labour Laws (4 New Labour Codes, Trade Unions, Disputes)\n• Social Security in India (EPF, ESI, Gratuity, Maternity Benefit, Atal Pension)\n• General Science & Computer Applications\n• Elementary Mathematics, Statistics & General Mental Ability"
+      },
+      {
+        "title": "Chapter 2: Industrial Relations & Labour Laws",
+        "pdf": "",
+        "ready": false,
+        "pyq": "Coming in a few days",
+        "video": "https://www.youtube.com/results?search_query=UPSC+EPFO+APFC+Industrial+Relations+Labour+Laws",
+        "quiz": [
+          { "q": "Under which list of the Indian Constitution does 'Labour' fall?", "options": ["Union List", "State List", "Concurrent List", "Residuary List"], "ans": 2, "exp": "Labour welfare, trade unions, and industrial disputes are in the Concurrent List." }
+        ],
+        "flashcards": [
+          { "front": "Four New Labour Codes", "back": "1. Code on Wages, 2. Industrial Relations Code, 3. Code on Social Security, 4. OSH&WC Code." }
+        ]
+      },
+      {
+        "title": "Chapter 3: Social Security in India",
+        "pdf": "",
+        "ready": false,
+        "pyq": "Coming in a few days",
+        "video": "https://www.youtube.com/results?search_query=UPSC+EPFO+APFC+Social+Security+lecture",
+        "quiz": [
+          { "q": "The Employees' Provident Funds and Miscellaneous Provisions Act was enacted in:", "options": ["1948", "1952", "1961", "1972"], "ans": 1, "exp": "The EPF & MP Act was enacted in 1952." }
+        ],
+        "flashcards": [
+          { "front": "Payment of Gratuity Act, 1972", "back": "Typically requires 5 years of continuous service to qualify for gratuity." }
+        ]
+      },
+      {
+        "title": "Chapter 4: General Accounting Principles",
+        "pdf": "",
+        "ready": false,
+        "video": "https://www.youtube.com/results?search_query=UPSC+EPFO+APFC+General+Accounting+Principles",
+        "quiz": [
+          { "q": "The fundamental accounting equation is:", "options": ["Assets = Liabilities - Capital", "Assets = Liabilities + Capital", "Capital = Assets + Liabilities", "Revenue = Assets + Expenses"], "ans": 1, "exp": "Total Assets always equal Liabilities plus Owner's Capital." }
+        ],
+        "flashcards": [
+          { "front": "Double-Entry System", "back": "Every transaction affects at least two accounts with equal debit and credit entries." }
+        ]
+      },
+      {
+        "title": "Chapter 5: Computer Applications, Science & Quant",
+        "pdf": "",
+        "ready": false,
+        "video": "https://www.youtube.com/results?search_query=UPSC+EPFO+APFC+Computer+and+Quant+lecture",
+        "quiz": [
+          { "q": "Which memory is volatile and loses its content when power is turned off?", "options": ["ROM", "RAM", "SSD", "Hard Disk"], "ans": 1, "exp": "RAM (Random Access Memory) is temporary volatile memory." }
+        ],
+        "flashcards": [
+          { "front": "Mean, Median, Mode", "back": "Measures of central tendency in Statistics." }
+        ]
+      }
+    ]
+  },
+  {
+    "exam": "CUET PG",
+    "icon": "🎓",
+    "description": "CUET PG Political Science (HUQP18)",
+    "topics": [
+      {
+        "title": "Chapter 1: Complete Detailed CUET PG Syllabus (HUQP18)",
+        "pdf": "",
+        "ready": false,
+        "syllabus": "1. Western Political Philosophy: Plato, Aristotle, Machiavelli, Hobbes, Locke, Rousseau, J.S. Mill, Karl Marx, John Rawls.\n2. Modern Indian Political Thought: Ram Mohan Roy, Mahatma Gandhi, B.R. Ambedkar, Savarkar, Kautilya.\n3. Political Theory: Concepts of Liberty, Equality, Justice, Sovereignty, Citizenship, Gender, Democracy, Human Rights, State.\n4. International Relations: Realism & Liberalism, Cold War Politics, NAM, SAARC, UNO, ASEAN, EU, India's Foreign Policy.\n5. Indian Government & Politics: Preamble, Making of Constitution, FRs/DPSP, Parliament, PM & Cabinet, President, Judiciary, Federalism, Political Parties.\n6. Comparative Government & Politics: Political Culture, Parties, Electoral Systems, Approaches.\n7. Public Policies in India: Models, Process & Types.\n8. General Issues of Contemporary Relevance: Global Justice, Nationalism, Climate Change."
+      },
+      {
+        "title": "Chapter 2: Western Political Philosophy",
+        "pdf": "",
+        "ready": false,
+        "pyq": "Coming in a few days",
+        "video": "https://www.youtube.com/results?search_query=CUET+PG+Political+Science+Western+Political+Thought",
+        "quiz": [
+          { "q": "Who wrote 'The Prince'?", "options": ["Plato", "Aristotle", "Machiavelli", "Hobbes"], "ans": 2, "exp": "Niccolò Machiavelli wrote 'The Prince' (1532) on political realism and statecraft." }
+        ],
+        "flashcards": [
+          { "front": "Leviathan (1651)", "back": "Thomas Hobbes' social contract work advocating a strong sovereign to escape the state of nature." }
+        ]
+      },
+      {
+        "title": "Chapter 3: Modern Indian Political Thought",
+        "pdf": "",
+        "ready": false,
+        "video": "https://www.youtube.com/results?search_query=CUET+PG+Modern+Indian+Political+Thought",
+        "quiz": [
+          { "q": "Who wrote 'Annihilation of Caste'?", "options": ["Mahatma Gandhi", "B.R. Ambedkar", "Jyotirao Phule", "Periyar"], "ans": 1, "exp": "Dr. B.R. Ambedkar wrote 'Annihilation of Caste' in 1936." }
+        ],
+        "flashcards": [
+          { "front": "Hind Swaraj (1909)", "back": "Mahatma Gandhi's critique of modern Western civilization." }
+        ]
+      },
+      {
+        "title": "Chapter 4: Political Theory & Key Concepts",
+        "pdf": "",
+        "ready": false,
+        "video": "https://www.youtube.com/results?search_query=CUET+PG+Political+Theory+complete+lecture",
+        "quiz": [
+          { "q": "Who introduced the 'Veil of Ignorance' thought experiment?", "options": ["Robert Nozick", "John Rawls", "Amartya Sen", "Isaiah Berlin"], "ans": 1, "exp": "John Rawls used it in 'A Theory of Justice' (1971)." }
+        ],
+        "flashcards": [
+          { "front": "Negative vs Positive Liberty", "back": "Negative: absence of external interference. Positive: capacity for self-mastery and realizing potential (Isaiah Berlin)." }
+        ]
+      },
+      {
+        "title": "Chapter 5: IR, Indian Politics & Comparative Politics",
+        "pdf": "",
+        "ready": false,
+        "video": "https://www.youtube.com/results?search_query=CUET+PG+International+Relations+Comparative+Politics",
+        "quiz": [
+          { "q": "When was the United Nations (UN) established?", "options": ["1919", "1942", "1945", "1948"], "ans": 2, "exp": "The UN was founded on October 24, 1945." }
+        ],
+        "flashcards": [
+          { "front": "SAARC (1985)", "back": "South Asian Association for Regional Cooperation — headquarters in Kathmandu, Nepal." }
+        ]
+      }
+    ]
+  },
+  {
+    "exam": "NET JRF",
+    "icon": "📚",
+    "description": "UGC NET / JRF — Political Science (Paper II, Units 1–10)",
+    "topics": [
+      {
+        "title": "Chapter 1: Complete Detailed NET JRF Syllabus (Units 1–10)",
+        "pdf": "",
+        "ready": false,
+        "syllabus": "Unit 1: Political Theory (Liberty, Equality, Justice, Rights, Democracy, Power, Citizenship, Ideologies).\nUnit 2: Political Thought (Confucius, Plato, Aristotle, Machiavelli, Hobbes, Locke, Rousseau, Hegel, Mary Wollstonecraft, Mill, Marx, Gramsci, Hannah Arendt, Frantz Fanon, Mao, John Rawls).\nUnit 3: Indian Political Thought (Dharmashastra, Kautilya, Agganna Sutta, Barani, Kabir, Pandita Ramabai, Tilak, Vivekananda, Tagore, Gandhi, Aurobindo, Periyar, Iqbal, M.N. Roy, Savarkar, Ambedkar, Nehru, Lohia, Jayaprakash Narayan, Deendayal Upadhyaya).\nUnit 4: Comparative Political Analysis.\nUnit 5: International Relations.\nUnit 6: India's Foreign Policy.\nUnit 7: Political Institutions in India.\nUnit 8: Political Processes in India.\nUnit 9: Public Administration.\nUnit 10: Governance and Public Policy in India."
+      },
+      {
+        "title": "Chapter 2: Unit 1 — Political Theory",
+        "pdf": "",
+        "ready": false,
+        "video": "https://www.youtube.com/results?search_query=UGC+NET+Political+Science+Unit+1+Political+Theory",
+        "quiz": [
+          { "q": "Who proposed the 'Two Concepts of Liberty'?", "options": ["John Locke", "Isaiah Berlin", "J.S. Mill", "John Rawls"], "ans": 1, "exp": "Isaiah Berlin distinguished between negative and positive liberty in 1958." }
+        ],
+        "flashcards": [
+          { "front": "Cultural Hegemony", "back": "Antonio Gramsci's concept explaining how the ruling class maintains power through ideology and consent." }
+        ]
+      },
+      {
+        "title": "Chapter 3: Unit 2 — Western Political Thought",
+        "pdf": "",
+        "ready": false,
+        "video": "https://www.youtube.com/results?search_query=UGC+NET+Political+Science+Unit+2+Western+Thought",
+        "quiz": [
+          { "q": "Who wrote 'A Vindication of the Rights of Woman' (1792)?", "options": ["Simone de Beauvoir", "Mary Wollstonecraft", "Hannah Arendt", "Carole Pateman"], "ans": 1, "exp": "Mary Wollstonecraft authored this foundational feminist text in 1792." }
+        ],
+        "flashcards": [
+          { "front": "Hannah Arendt", "back": "Author of 'The Human Condition' and 'The Origins of Totalitarianism'; analyzed the 'banality of evil'." }
+        ]
+      },
+      {
+        "title": "Chapter 4: Unit 3 — Indian Political Thought",
+        "pdf": "",
+        "ready": false,
+        "video": "https://www.youtube.com/results?search_query=UGC+NET+Political+Science+Unit+3+Indian+Thought",
+        "quiz": [
+          { "q": "The Saptanga Theory of the State was propounded by:", "options": ["Manu", "Kautilya", "Barani", "Tilak"], "ans": 1, "exp": "Kautilya outlined seven elements (Saptanga) of the state in the Arthashastra." }
+        ],
+        "flashcards": [
+          { "front": "Radical Humanism", "back": "Philosophy developed by M.N. Roy emphasizing individual freedom and rationalism." }
+        ]
+      },
+      {
+        "title": "Chapter 5: Unit 4 — Comparative Political Analysis",
+        "pdf": "",
+        "ready": false,
+        "video": "https://www.youtube.com/results?search_query=UGC+NET+Political+Science+Unit+4+Comparative+Politics",
+        "quiz": [
+          { "q": "Who developed the Structural-Functional approach in Comparative Politics?", "options": ["Gabriel Almond", "David Easton", "Samuel Huntington", "Robert Dahl"], "ans": 0, "exp": "Gabriel Almond adapted structural-functionalism to analyze political systems." }
+        ],
+        "flashcards": [
+          { "front": "Civic Culture (1963)", "back": "Almond & Verba's study of political culture: Parochial, Subject, and Participant." }
+        ]
+      },
+      {
+        "title": "Chapter 6: Unit 5 & 6 — IR & India's Foreign Policy",
+        "pdf": "",
+        "ready": false,
+        "video": "https://www.youtube.com/results?search_query=UGC+NET+Political+Science+Unit+5+and+6+IR",
+        "quiz": [
+          { "q": "Who introduced the 'Gujral Doctrine' in India's foreign policy?", "options": ["Atal Bihari Vajpayee", "I.K. Gujral", "P.V. Narasimha Rao", "Manmohan Singh"], "ans": 1, "exp": "I.K. Gujral formulated the doctrine emphasizing non-reciprocity toward smaller neighbors." }
+        ],
+        "flashcards": [
+          { "front": "Structural Realism (Neorealism)", "back": "Kenneth Waltz ('Theory of International Politics', 1979) — anarchy in the international system drives state behavior." }
+        ]
+      },
+      {
+        "title": "Chapter 7: Unit 7 & 8 — Indian Institutions & Processes",
+        "pdf": "",
+        "ready": false,
+        "video": "https://www.youtube.com/results?search_query=UGC+NET+Political+Science+Unit+7+and+8",
+        "quiz": [
+          { "q": "Who coined the phrase 'Congress System' to describe India's post-independence party system?", "options": ["Paul Brass", "Rajni Kothari", "Yogendra Yadav", "Atul Kohli"], "ans": 1, "exp": "Rajni Kothari introduced the 'Congress System' (one-party dominance) concept in 1964." }
+        ],
+        "flashcards": [
+          { "front": "Inter-State Council", "back": "Constitutional body under Article 263 to promote cooperative federalism." }
+        ]
+      },
+      {
+        "title": "Chapter 8: Unit 9 — Public Administration",
+        "pdf": "",
+        "ready": false,
+        "video": "https://www.youtube.com/results?search_query=UGC+NET+Political+Science+Unit+9+Public+Administration",
+        "quiz": [
+          { "q": "Who is regarded as the father of Scientific Management?", "options": ["Max Weber", "Henri Fayol", "F.W. Taylor", "Chester Barnard"], "ans": 2, "exp": "F.W. Taylor pioneered Scientific Management principles." }
+        ],
+        "flashcards": [
+          { "front": "POSDCORB", "back": "Luther Gulick's acronym: Planning, Organizing, Staffing, Directing, Coordinating, Reporting, Budgeting." }
+        ]
+      },
+      {
+        "title": "Chapter 9: Unit 10 — Public Policy Models & Policies in India",
         "pdf": "Public Policy Models & Policies in India678.pdf",
-        "content": ""
+        "ready": true,
+        "pyq": "PYQ Ready",
+        "video": "https://www.youtube.com/results?search_query=UGC+NET+Political+Science+Unit+10+Public+Policy+Models",
+        "quiz": [
+          {
+            "q": "Who is associated with the 'Incremental Model' of public policy decision-making?",
+            "options": ["Harold Lasswell", "Charles Lindblom", "Herbert Simon", "David Easton"],
+            "ans": 1,
+            "exp": "Charles Lindblom introduced the Incremental Model ('muddling through') emphasizing small, gradual changes."
+          },
+          {
+            "q": "The 'Systems Model' of public policy analysis was proposed by:",
+            "options": ["David Easton", "Thomas Dye", "Max Weber", "Yehezkel Dror"],
+            "ans": 0,
+            "exp": "David Easton's input-output Systems Model views public policy as the response of a political system to environmental demands."
+          }
+        ],
+        "flashcards": [
+          { "front": "Rational-Comprehensive Model", "back": "Herbert Simon (with Bounded Rationality critique) — evaluates all alternatives to maximize value." },
+          { "front": "Incremental Model", "back": "Charles Lindblom — policy changes occur in small steps from existing policies ('muddling through')." }
+        ]
       }
     ]
   }
