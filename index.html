@@ -2,453 +2,658 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PoliPrep Hub — Exams & Syllabus</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>PoliPrep Hub — Smart Study App</title>
+  <meta name="theme-color" content="#4f46e5" />
   <style>
     :root {
-      --bg: #f4f6fb;
+      --bg: #f1f5f9;
       --surface: #ffffff;
-      --surface-soft: #eef2ff;
+      --surface-2: #f8fafc;
       --text: #0f172a;
       --muted: #64748b;
       --border: #e2e8f0;
       --primary: #4f46e5;
+      --primary-hover: #4338ca;
       --primary-soft: #eef2ff;
-      --shadow: 0 1px 3px rgba(15, 23, 42, 0.05), 0 6px 18px rgba(15, 23, 42, 0.04);
+      --success: #16a34a;
+      --success-soft: #dcfce7;
+      --warning: #d97706;
+      --warning-soft: #fef3c7;
+      --gold: #eab308;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --radius: 16px;
     }
-    body.dark {
+
+    [data-theme="dark"] {
       --bg: #0b1120;
-      --surface: #131c31;
-      --surface-soft: #1e293b;
+      --surface: #111827;
+      --surface-2: #1f2937;
       --text: #f8fafc;
       --muted: #94a3b8;
-      --border: #25324a;
-      --primary-soft: rgba(79, 70, 229, 0.22);
-      --shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+      --border: #1e293b;
+      --primary: #6366f1;
+      --primary-hover: #818cf8;
+      --primary-soft: rgba(99, 102, 241, 0.16);
+      --success: #22c55e;
+      --success-soft: rgba(34, 197, 94, 0.16);
+      --warning: #f59e0b;
+      --warning-soft: rgba(245, 158, 11, 0.16);
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
-    body { background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 48px; transition: background 0.2s, color 0.2s; }
+
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 84px;
+      transition: background 0.2s, color 0.2s;
+    }
 
     /* Header */
     .topbar {
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      z-index: 20;
+      position: sticky; top: 0; z-index: 40;
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      padding: 10px 14px; display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; box-shadow: var(--shadow);
     }
-    .topbar-inner {
-      max-width: 980px;
-      margin: 0 auto;
-      padding: 12px 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
+    .brand { display: flex; align-items: center; gap: 9px; font-weight: 800; font-size: 1.08rem; cursor: pointer; }
+    .brand-badge {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      color: #fff; display: grid; place-items: center; font-size: 1.05rem;
     }
-    .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; }
-    .brand-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #4f46e5, #6366f1);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #fff;
-      font-size: 1.15rem;
-    }
-    .brand h1 { font-size: 1rem; font-weight: 700; line-height: 1.2; }
-    .brand p { font-size: 0.7rem; font-weight: 600; color: var(--primary); }
-    .header-actions { display: flex; align-items: center; gap: 8px; }
-    .pill {
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      cursor: pointer;
-    }
+    .top-actions { display: flex; align-items: center; gap: 6px; }
     .icon-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+      border-radius: 10px; padding: 7px 10px; cursor: pointer; font-size: 0.85rem; font-weight: 600;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 5px;
+    }
+    .icon-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .timer-pill {
+      background: var(--primary-soft); color: var(--primary); border: 1px solid var(--border);
+      border-radius: 999px; padding: 6px 10px; font-size: 0.8rem; font-weight: 700; cursor: pointer;
     }
 
-    main { max-width: 980px; margin: 0 auto; padding: 24px 16px; }
+    .container { max-width: 980px; margin: 0 auto; padding: 16px; }
 
-    /* Home Screen */
-    .home-header { margin-bottom: 20px; }
-    .home-header h2 { font-size: 1.45rem; font-weight: 700; margin-bottom: 4px; }
-    .home-header p { font-size: 0.9rem; color: var(--muted); }
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #4f46e5, #6d28d9);
+      color: #fff; border-radius: var(--radius); padding: 18px; margin-bottom: 16px; box-shadow: var(--shadow);
+    }
+    .hero-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; }
+    .hero h1 { margin: 0 0 4px; font-size: 1.28rem; }
+    .hero p { margin: 0 0 12px; font-size: 0.88rem; opacity: 0.92; }
+    .streak-badge {
+      background: rgba(255,255,255,0.18); padding: 6px 12px; border-radius: 999px;
+      font-size: 0.82rem; font-weight: 700; backdrop-filter: blur(4px);
+    }
+    .hero-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .stat-box { background: rgba(255,255,255,0.14); border-radius: 12px; padding: 9px 6px; text-align: center; }
+    .stat-num { font-size: 1.15rem; font-weight: 800; }
+    .stat-lbl { font-size: 0.72rem; opacity: 0.9; }
 
-    .exam-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 14px;
+    /* Resume Card */
+    .resume-card {
+      background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--primary);
+      border-radius: 14px; padding: 12px 14px; margin-bottom: 16px; box-shadow: var(--shadow);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
     }
-    .exam-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px;
-      box-shadow: var(--shadow);
-      cursor: pointer;
-      transition: transform 0.15s, border-color 0.15s;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      min-height: 136px;
-    }
-    .exam-card:hover { transform: translateY(-2px); border-color: var(--primary); }
-    .exam-emoji {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      background: var(--primary-soft);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.25rem;
-      margin-bottom: 12px;
-    }
-    .exam-card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 4px; }
-    .exam-card p { font-size: 0.8rem; color: var(--muted); line-height: 1.4; }
-    .exam-meta {
-      margin-top: 12px;
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: var(--primary);
-    }
+    .resume-meta { font-size: 0.75rem; color: var(--primary); font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; }
+    .resume-title { font-weight: 700; font-size: 0.95rem; margin-top: 2px; }
 
-    /* Exam Detail View */
+    /* Search */
+    .search-wrap { position: relative; margin-bottom: 16px; }
+    .search-wrap input {
+      width: 100%; padding: 12px 14px 12px 40px; border-radius: 14px;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      font-size: 0.94rem; outline: none; box-shadow: var(--shadow);
+    }
+    .search-wrap input:focus { border-color: var(--primary); }
+    .search-icon { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--muted); }
+
+    .sec-title { font-size: 1rem; font-weight: 700; margin: 4px 0 10px; display: flex; justify-content: space-between; align-items: center; }
+
+    /* Grid & Cards */
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+    .course-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 16px; cursor: pointer; box-shadow: var(--shadow); transition: transform 0.15s, border-color 0.15s;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .course-card:hover { transform: translateY(-2px); border-color: var(--primary); }
+    .course-icon {
+      width: 42px; height: 42px; border-radius: 12px; background: var(--primary-soft); color: var(--primary);
+      display: grid; place-items: center; font-size: 1.25rem; flex-shrink: 0;
+    }
+    .course-name { font-weight: 700; font-size: 1rem; margin: 0 0 3px; }
+    .course-meta { font-size: 0.8rem; color: var(--muted); }
+
+    .prog-track { height: 8px; background: var(--border); border-radius: 999px; overflow: hidden; }
+    .prog-fill { height: 100%; background: linear-gradient(90deg, #4f46e5, #22c55e); border-radius: 999px; transition: width 0.3s ease; }
+    .prog-text { display: flex; justify-content: space-between; font-size: 0.76rem; color: var(--muted); margin-top: 4px; font-weight: 600; }
+
+    /* Detail & Tabs */
     .back-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 7px 14px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-      margin-bottom: 16px;
+      display: inline-flex; align-items: center; gap: 6px; background: var(--surface);
+      border: 1px solid var(--border); color: var(--text); padding: 8px 14px; border-radius: 10px;
+      cursor: pointer; font-weight: 600; font-size: 0.88rem; margin-bottom: 12px;
     }
-    .back-btn:hover { border-color: var(--primary); color: var(--primary); }
-
-    .detail-banner {
-      background: linear-gradient(110deg, #3730a3 0%, #4f46e5 60%, #6d28d9 100%);
-      color: #fff;
-      border-radius: 16px;
-      padding: 22px 24px;
-      margin-bottom: 18px;
+    .tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px; }
+    .tab {
+      border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+      padding: 7px 13px; border-radius: 999px; font-size: 0.83rem; font-weight: 600; cursor: pointer; white-space: nowrap;
     }
-    .detail-banner h2 { font-size: 1.4rem; margin-bottom: 4px; }
-    .detail-banner p { font-size: 0.88rem; color: rgba(255, 255, 255, 0.88); }
+    .tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
+    /* Topics */
     .topic-list { display: flex; flex-direction: column; gap: 10px; }
     .topic-item {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px 18px;
-      box-shadow: var(--shadow);
-      cursor: pointer;
-      transition: border-color 0.15s;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 13px; display: flex; align-items: center; justify-content: space-between; gap: 10px; box-shadow: var(--shadow);
     }
-    .topic-item:hover { border-color: var(--primary); }
-    .topic-item.syllabus-card { border-left: 4px solid var(--primary); }
-    .topic-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
+    .topic-left { display: flex; align-items: center; gap: 11px; flex: 1; min-width: 0; }
+    .check-btn {
+      width: 26px; height: 26px; border-radius: 8px; border: 2px solid var(--border);
+      background: var(--surface-2); color: #fff; display: grid; place-items: center; cursor: pointer; flex-shrink: 0; font-size: 0.85rem;
     }
-    .topic-left { display: flex; align-items: center; gap: 12px; }
-    .topic-num {
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
-      background: var(--primary-soft);
-      color: var(--primary);
-      font-size: 0.85rem;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
+    .check-btn.done { background: var(--success); border-color: var(--success); }
+    .topic-title { font-weight: 600; font-size: 0.93rem; margin: 0 0 4px; word-break: break-word; }
+    .topic-title.done { text-decoration: line-through; color: var(--muted); }
+    .topic-badges { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+    .badge { font-size: 0.7rem; font-weight: 700; padding: 2px 7px; border-radius: 999px; }
+    .b-ready { background: var(--success-soft); color: var(--success); }
+    .b-soon { background: var(--warning-soft); color: var(--warning); }
+    .b-note { background: var(--primary-soft); color: var(--primary); }
+
+    .topic-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .mini-btn {
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--muted);
+      width: 32px; height: 32px; border-radius: 9px; display: grid; place-items: center; cursor: pointer; font-size: 0.9rem;
     }
-    .topic-title { font-size: 0.96rem; font-weight: 600; }
-    .topic-status {
-      font-size: 0.72rem;
-      font-weight: 600;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: var(--bg);
-      color: var(--muted);
-      border: 1px solid var(--border);
-      white-space: nowrap;
+    .mini-btn.starred { color: var(--gold); border-color: var(--gold); }
+    .open-btn {
+      background: var(--primary); color: #fff; border: none; padding: 8px 12px;
+      border-radius: 9px; font-weight: 600; font-size: 0.8rem; cursor: pointer; white-space: nowrap;
     }
-    .topic-status.ready {
-      background: var(--primary-soft);
-      color: var(--primary);
-      border-color: transparent;
+    .open-btn:disabled { background: var(--border); color: var(--muted); cursor: not-allowed; }
+
+    /* Empty */
+    .empty {
+      text-align: center; padding: 34px 16px; background: var(--surface);
+      border: 1px dashed var(--border); border-radius: var(--radius); color: var(--muted); font-size: 0.92rem;
     }
-    .topic-body {
-      display: none;
-      margin-top: 12px;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
-      font-size: 0.88rem;
-      color: var(--muted);
-      line-height: 1.55;
+
+    /* Modals */
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.72); z-index: 100;
+      display: none; align-items: center; justify-content: center; padding: 14px;
     }
-    .topic-item.open .topic-body { display: block; }
+    .modal-bg.open { display: flex; }
+    .modal {
+      background: var(--surface); width: 100%; max-width: 940px; height: 88vh;
+      border-radius: 16px; display: flex; flex-direction: column; overflow: hidden;
+    }
+    .modal.small { max-width: 520px; height: auto; padding: 18px; }
+    .modal-head {
+      padding: 12px 16px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .modal-title { font-weight: 700; font-size: 0.95rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .modal-frame { flex: 1; border: none; width: 100%; background: #fff; }
+    textarea.note-area {
+      width: 100%; min-height: 160px; margin: 12px 0; padding: 12px; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-size: 0.92rem; resize: vertical;
+    }
+
+    /* Bottom Nav */
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 50;
+      background: var(--surface); border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(4, 1fr); padding: 7px 6px;
+      box-shadow: 0 -4px 16px rgba(15,23,42,0.05);
+    }
+    .nav-item {
+      border: none; background: transparent; color: var(--muted);
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+      font-size: 0.72rem; font-weight: 600; cursor: pointer; text-decoration: none; padding: 4px;
+    }
+    .nav-item.active { color: var(--primary); }
+    .nav-icon { font-size: 1.15rem; }
+
+    @media (max-width: 520px) {
+      .hero-stats { grid-template-columns: repeat(2, 1fr); }
+    }
   </style>
 </head>
 <body>
 
   <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand" onclick="showHome()">
-        <div class="brand-icon">🏛️</div>
-        <div>
-          <h1>PoliPrep Hub</h1>
-          <p>Exams • Syllabus • Notes</p>
-        </div>
-      </div>
-      <div class="header-actions">
-        <button class="pill" id="lang-toggle">文A EN / हिं</button>
-        <button class="icon-btn" id="theme-toggle" title="Dark Mode">🌙</button>
-      </div>
+    <div class="brand" onclick="goHome()">
+      <div class="brand-badge">⚡</div>
+      <span>PoliPrep Hub</span>
+    </div>
+    <div class="top-actions">
+      <button class="timer-pill" id="timerBtn" onclick="toggleTimerModal()">⏱ 25:00</button>
+      <button class="icon-btn" onclick="toggleTheme()" id="themeBtn" title="Dark Mode">🌙</button>
     </div>
   </header>
 
-  <main>
-    <!-- HOME SCREEN -->
-    <section id="home-view">
-      <div class="home-header">
-        <h2 id="home-title">Select Your Exam</h2>
-        <p id="home-sub">Choose an exam to view its Syllabus and topic-wise study modules.</p>
-      </div>
-      <div class="exam-grid" id="exam-grid"></div>
-    </section>
+  <main class="container" id="app"></main>
 
-    <!-- EXAM DETAIL VIEW -->
-    <section id="detail-view" style="display:none;">
-      <button class="back-btn" onclick="showHome()" id="back-btn">← Back to Exams</button>
-      <div class="detail-banner">
-        <h2 id="detail-title"></h2>
-        <p id="detail-desc"></p>
+  <!-- PDF Viewer Modal -->
+  <div class="modal-bg" id="pdfModal" onclick="if(event.target===this) closePdf()">
+    <div class="modal">
+      <div class="modal-head">
+        <div class="modal-title" id="pdfTitle">Document</div>
+        <div style="display:flex;gap:6px;">
+          <a class="icon-btn" id="pdfExternal" href="#" target="_blank" rel="noopener">↗ Open</a>
+          <button class="icon-btn" onclick="closePdf()">✕ Close</button>
+        </div>
       </div>
-      <div class="topic-list" id="topic-list"></div>
-    </section>
-  </main>
+      <iframe class="modal-frame" id="pdfFrame" src=""></iframe>
+    </div>
+  </div>
+
+  <!-- Topic Note Modal -->
+  <div class="modal-bg" id="noteModal" onclick="if(event.target===this) closeNote()">
+    <div class="modal small">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <div class="modal-title" id="noteTitle">My Revision Notes</div>
+        <button class="icon-btn" onclick="closeNote()">✕</button>
+      </div>
+      <textarea class="note-area" id="noteInput" placeholder="Write key articles, thinkers, dates, or revision points here... (saved automatically on your device)"></textarea>
+      <div style="display:flex;justify-content:flex-end;gap:8px;">
+        <button class="icon-btn" onclick="closeNote()">Cancel</button>
+        <button class="open-btn" onclick="saveNote()">Save Note</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pomodoro Timer Modal -->
+  <div class="modal-bg" id="timerModal" onclick="if(event.target===this) toggleTimerModal()">
+    <div class="modal small" style="text-align:center;">
+      <div class="modal-title" style="font-size:1.1rem;margin-bottom:8px;">⏱ Focus Study Timer</div>
+      <div id="timerDisplay" style="font-size:3rem;font-weight:800;margin:10px 0;color:var(--primary);">25:00</div>
+      <div style="display:flex;justify-content:center;gap:8px;margin-bottom:14px;">
+        <button class="tab" onclick="setTimerMode(25)">25m Focus</button>
+        <button class="tab" onclick="setTimerMode(50)">50m Deep</button>
+        <button class="tab" onclick="setTimerMode(5)">5m Break</button>
+      </div>
+      <div style="display:flex;justify-content:center;gap:10px;">
+        <button class="open-btn" id="startStopBtn" onclick="startStopTimer()">Start</button>
+        <button class="icon-btn" onclick="resetTimer()">Reset</button>
+        <button class="icon-btn" onclick="toggleTimerModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <nav class="bottom-nav">
+    <button class="nav-item active" id="nav-home" onclick="goHome()"><span class="nav-icon">🏠</span><span>Courses</span></button>
+    <button class="nav-item" id="nav-saved" onclick="showSaved()"><span class="nav-icon">⭐</span><span>Saved</span></button>
+    <button class="nav-item" id="nav-progress" onclick="showProgress()"><span class="nav-icon">📊</span><span>Progress</span></button>
+    <a class="nav-item" href="admin.html"><span class="nav-icon">⚡</span><span>AI Admin</span></a>
+  </nav>
 
   <script>
-    let lang = 'en';
-    let currentExamId = null;
+    const DONE_KEY = 'pp_done_topics';
+    const STAR_KEY = 'pp_starred_topics';
+    const NOTE_KEY = 'pp_topic_notes';
+    const LAST_KEY = 'pp_last_opened';
+    const STREAK_KEY = 'pp_streak';
+    const THEME_KEY = 'pp_theme';
 
-    // Easy to edit later: add notes/PDF links/MCQs inside each topic's `content`
-    const exams = [
-      {
-        id: 'upsc',
-        emoji: '🇮🇳',
-        en: { name: 'UPSC CSE', desc: 'Prelims, Mains & Optional roadmap' },
-        hi: { name: 'UPSC CSE', desc: 'प्रारंभिक, मुख्य एवं वैकल्पिक विषय' },
-        topics: [
-          { en: 'Syllabus (Prelims & Mains)', hi: 'पाठ्यक्रम (प्रारंभिक एवं मुख्य)', ready: true, content: 'Topic 1 is reserved for the complete UPSC CSE syllabus. Add your syllabus text, PDF link, or checklist here.' },
-          { en: 'Indian Polity & Constitution', hi: 'भारतीय राजव्यवस्था एवं संविधान', ready: false, content: '' },
-          { en: 'Modern Indian History', hi: 'आधुनिक भारतीय इतिहास', ready: false, content: '' },
-          { en: 'Indian Economy', hi: 'भारतीय अर्थव्यवस्था', ready: false, content: '' },
-          { en: 'Geography & Environment', hi: 'भूगोल एवं पर्यावरण', ready: false, content: '' },
-          { en: 'Science & Technology', hi: 'विज्ञान एवं प्रौद्योगिकी', ready: false, content: '' },
-          { en: 'Current Affairs & Ethics', hi: 'समसामयिकी एवं नीतिशास्त्र', ready: false, content: '' }
-        ]
-      },
-      {
-        id: 'uppcs',
-        emoji: '🏛️',
-        en: { name: 'UP PCS', desc: 'UPPSC Prelims, Mains & UP Special' },
-        hi: { name: 'UP PCS', desc: 'UPPSC प्रारंभिक, मुख्य एवं यूपी स्पेशल' },
-        topics: [
-          { en: 'Syllabus (UPPSC)', hi: 'पाठ्यक्रम (UPPSC)', ready: true, content: 'Topic 1 is reserved for the complete UP PCS syllabus.' },
-          { en: 'UP Special GK', hi: 'उत्तर प्रदेश विशेष सामान्य ज्ञान', ready: false, content: '' },
-          { en: 'Indian Polity & Governance', hi: 'भारतीय राजव्यवस्था एवं शासन', ready: false, content: '' },
-          { en: 'History of India & UP', hi: 'भारत एवं यूपी का इतिहास', ready: false, content: '' },
-          { en: 'Economy & Budget', hi: 'अर्थव्यवस्था एवं बजट', ready: false, content: '' },
-          { en: 'Geography & Agriculture', hi: 'भूगोल एवं कृषि', ready: false, content: '' }
-        ]
-      },
-      {
-        id: 'cuetpg',
-        emoji: '🎓',
-        en: { name: 'CUET PG', desc: 'M.A. Political Science entrance' },
-        hi: { name: 'CUET PG', desc: 'एम.ए. राजनीति विज्ञान प्रवेश परीक्षा' },
-        topics: [
-          { en: 'Syllabus (HUQP18)', hi: 'पाठ्यक्रम (HUQP18)', ready: true, content: 'Topic 1 is reserved for the complete CUET PG Political Science syllabus.' },
-          { en: 'Western Political Philosophy', hi: 'पाश्चात्य राजनीतिक दर्शन', ready: false, content: '' },
-          { en: 'Modern Indian Political Thought', hi: 'आधुनिक भारतीय राजनीतिक चिंतन', ready: false, content: '' },
-          { en: 'Political Theory', hi: 'राजनीतिक सिद्धांत', ready: false, content: '' },
-          { en: 'International Relations', hi: 'अंतर्राष्ट्रीय संबंध', ready: false, content: '' },
-          { en: 'Indian Government & Politics', hi: 'भारतीय शासन एवं राजनीति', ready: false, content: '' },
-          { en: 'Comparative Government & Politics', hi: 'तुलनात्मक शासन एवं राजनीति', ready: false, content: '' },
-          { en: 'Public Policies in India', hi: 'भारत में लोक नीतियाँ', ready: false, content: '' }
-        ]
-      },
-      {
-        id: 'polsci',
-        emoji: '⚖️',
-        en: { name: 'Political Science', desc: 'Core PSIR concepts, thinkers & theories' },
-        hi: { name: 'राजनीति विज्ञान', desc: 'प्रमुख विचारक, सिद्धांत एवं अवधारणाएँ' },
-        topics: [
-          { en: 'Syllabus (Core Political Science)', hi: 'पाठ्यक्रम (राजनीति विज्ञान)', ready: true, content: 'Topic 1 is reserved for the master Political Science / PSIR syllabus.' },
-          { en: 'Political Theory & Ideologies', hi: 'राजनीतिक सिद्धांत एवं विचारधाराएँ', ready: false, content: '' },
-          { en: 'Western Political Thinkers', hi: 'पाश्चात्य राजनीतिक विचारक', ready: false, content: '' },
-          { en: 'Indian Political Thinkers', hi: 'भारतीय राजनीतिक विचारक', ready: false, content: '' },
-          { en: 'Indian Constitution & Politics', hi: 'भारतीय संविधान एवं राजनीति', ready: false, content: '' },
-          { en: 'Comparative Politics', hi: 'तुलनात्मक राजनीति', ready: false, content: '' },
-          { en: 'International Relations & Foreign Policy', hi: 'अंतर्राष्ट्रीय संबंध एवं विदेश नीति', ready: false, content: '' }
-        ]
-      },
-      {
-        id: 'netjrf',
-        emoji: '📚',
-        en: { name: 'UGC NET / JRF', desc: 'Paper 1 & Paper 2 Political Science' },
-        hi: { name: 'UGC NET / JRF', desc: 'पेपर 1 एवं पेपर 2 राजनीति विज्ञान' },
-        topics: [
-          { en: 'Syllabus (Units 1 to 10)', hi: 'पाठ्यक्रम (इकाई 1 से 10)', ready: true, content: 'Topic 1 is reserved for the complete UGC NET/JRF Political Science syllabus.' },
-          { en: 'Unit 1: Political Theory', hi: 'इकाई 1: राजनीतिक सिद्धांत', ready: false, content: '' },
-          { en: 'Unit 2: Political Thought', hi: 'इकाई 2: राजनीतिक चिंतन', ready: false, content: '' },
-          { en: 'Unit 3: Indian Political Thought', hi: 'इकाई 3: भारतीय राजनीतिक चिंतन', ready: false, content: '' },
-          { en: 'Unit 4: Comparative Political Analysis', hi: 'इकाई 4: तुलनात्मक राजनीतिक विश्लेषण', ready: false, content: '' },
-          { en: 'Unit 5: International Relations', hi: 'इकाई 5: अंतर्राष्ट्रीय संबंध', ready: false, content: '' },
-          { en: 'Unit 6: India’s Foreign Policy', hi: 'इकाई 6: भारत की विदेश नीति', ready: false, content: '' },
-          { en: 'Unit 7: Political Institutions in India', hi: 'इकाई 7: भारत में राजनीतिक संस्थाएँ', ready: false, content: '' },
-          { en: 'Unit 8: Political Processes in India', hi: 'इकाई 8: भारत में राजनीतिक प्रक्रियाएँ', ready: false, content: '' },
-          { en: 'Unit 9: Public Administration', hi: 'इकाई 9: लोक प्रशासन', ready: false, content: '' },
-          { en: 'Unit 10: Governance & Public Policy', hi: 'इकाई 10: शासन एवं लोक नीति', ready: true, content: '<a href="Types%20of%20Public%20Policy678.pdf" target="_blank" style="display:inline-block;margin-top:8px;padding:8px 14px;background:#4f46e5;color:#fff;border-radius:8px;text-decoration:none;font-weight:600;">📄 Open Types of Public Policy PDF</a>' }
-      ]
-      },
-      {
-        id: 'apfc',
-        emoji: '💼',
-        en: { name: 'APFC / EO', desc: 'UPSC EPFO APFC & EO/AO prep' },
-        hi: { name: 'APFC / EO', desc: 'UPSC EPFO APFC एवं EO/AO तैयारी' },
-        topics: [
-          { en: 'Syllabus (APFC & EO/AO)', hi: 'पाठ्यक्रम (APFC एवं EO/AO)', ready: true, content: 'Topic 1 is reserved for the complete UPSC EPFO APFC & EO/AO syllabus.' },
-          { en: 'Industrial Relations & Labour Laws', hi: 'औद्योगिक संबंध एवं श्रम कानून', ready: false, content: '' },
-          { en: 'Social Security in India', hi: 'भारत में सामाजिक सुरक्षा', ready: false, content: '' },
-          { en: 'General Accounting Principles', hi: 'सामान्य लेखा सिद्धांत', ready: false, content: '' },
-          { en: 'Indian Polity & Economy', hi: 'भारतीय राजव्यवस्था एवं अर्थव्यवस्था', ready: false, content: '' },
-          { en: 'General English & Quantitative Aptitude', hi: 'सामान्य अंग्रेजी एवं गणित', ready: false, content: '' }
-        ]
-      },
-      {
-        id: 'gs',
-        emoji: '🌍',
-        en: { name: 'General Studies (GS)', desc: 'Common GS foundation for all exams' },
-        hi: { name: 'सामान्य अध्ययन (GS)', desc: 'सभी परीक्षाओं के लिए संयुक्त GS' },
-        topics: [
-          { en: 'Syllabus (Common GS)', hi: 'पाठ्यक्रम (सामान्य अध्ययन)', ready: true, content: 'Topic 1 is reserved for the common General Studies syllabus.' },
-          { en: 'History (Ancient, Medieval, Modern)', hi: 'इतिहास (प्राचीन, मध्यकालीन, आधुनिक)', ready: false, content: '' },
-          { en: 'Geography (India & World)', hi: 'भूगोल (भारत एवं विश्व)', ready: false, content: '' },
-          { en: 'Indian Polity', hi: 'भारतीय राजव्यवस्था', ready: false, content: '' },
-          { en: 'Indian Economy', hi: 'भारतीय अर्थव्यवस्था', ready: false, content: '' },
-          { en: 'General Science & Environment', hi: 'सामान्य विज्ञान एवं पर्यावरण', ready: false, content: '' }
-        ]
+    let courses = [];
+    let view = 'home'; // home | course | saved | progress
+    let activeCourseIdx = null;
+    let activeTab = 'all';
+    let searchQuery = '';
+    let editingNoteId = null;
+
+    // Timer state
+    let timerSeconds = 25 * 60;
+    let timerDefault = 25 * 60;
+    let timerInterval = null;
+
+    const getJson = (k, fallback = {}) => { try { return JSON.parse(localStorage.getItem(k) || JSON.stringify(fallback)); } catch { return fallback; } };
+    const setJson = (k, v) => localStorage.setItem(k, JSON.stringify(v));
+
+    function updateStreak() {
+      const today = new Date().toISOString().slice(0, 10);
+      const s = getJson(STREAK_KEY, { count: 0, last: '' });
+      if (s.last === today) return s.count;
+      const y = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+      s.count = s.last === y ? s.count + 1 : 1;
+      s.last = today;
+      setJson(STREAK_KEY, s);
+      return s.count;
+    }
+
+    function applyTheme(t) {
+      document.documentElement.setAttribute('data-theme', t);
+      document.getElementById('themeBtn').textContent = t === 'dark' ? '☀️' : '🌙';
+      localStorage.setItem(THEME_KEY, t);
+    }
+    function toggleTheme() {
+      applyTheme((document.documentElement.getAttribute('data-theme') || 'light') === 'dark' ? 'light' : 'dark');
+    }
+    applyTheme(localStorage.getItem(THEME_KEY) || 'light');
+
+    function topicId(courseName, topicName) { return `${courseName}::${topicName}`.toLowerCase(); }
+    function escapeHtml(s) { return String(s).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m])); }
+    function escAttr(s) { return escapeHtml(s).replace(/'/g, "\\'"); }
+
+    function normalizeData(raw) {
+      const arr = Array.isArray(raw) ? raw : (raw.exams || raw.courses || []);
+      return arr.map((item, idx) => {
+        const name = item.exam || item.title || item.name || item.course || `Course ${idx + 1}`;
+        const rawTopics = item.topics || item.units || item.items || item.notes || item.chapters || [];
+        const topics = Array.isArray(rawTopics) ? rawTopics.map((t, ti) => ({
+          title: t.title || t.name || t.topic || `Topic ${ti + 1}`,
+          pdf: t.pdf || t.file || t.url || '',
+          ready: Boolean(t.ready || t.pdf || t.file || t.url)
+        })) : [];
+        return { name, icon: item.icon || '📘', desc: item.description || item.subtitle || 'Structured notes & PDFs', topics };
+      });
+    }
+
+    function getTotals() {
+      const done = getJson(DONE_KEY);
+      const stars = getJson(STAR_KEY);
+      let totalTopics = 0, readyTopics = 0, doneTopics = 0, savedTopics = 0;
+      courses.forEach(c => c.topics.forEach(t => {
+        totalTopics++;
+        if (t.ready) readyTopics++;
+        const id = topicId(c.name, t.title);
+        if (done[id]) doneTopics++;
+        if (stars[id]) savedTopics++;
+      }));
+      return { totalTopics, readyTopics, doneTopics, savedTopics };
+    }
+
+    function setNavActive(id) {
+      document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+      const el = document.getElementById(id);
+      if (el) el.classList.add('active');
+    }
+
+    function goHome() { view = 'home'; activeCourseIdx = null; setNavActive('nav-home'); render(); }
+    function openCourse(idx) { view = 'course'; activeCourseIdx = idx; activeTab = 'all'; setNavActive('nav-home'); render(); }
+    function showSaved() { view = 'saved'; setNavActive('nav-saved'); render(); }
+    function showProgress() { view = 'progress'; setNavActive('nav-progress'); render(); }
+
+    function toggleDone(cName, tName) {
+      const m = getJson(DONE_KEY); const id = topicId(cName, tName);
+      m[id] = !m[id]; setJson(DONE_KEY, m); render();
+    }
+    function toggleStar(cName, tName) {
+      const m = getJson(STAR_KEY); const id = topicId(cName, tName);
+      m[id] = !m[id]; setJson(STAR_KEY, m); render();
+    }
+
+    function openNote(cName, tName) {
+      editingNoteId = topicId(cName, tName);
+      const notes = getJson(NOTE_KEY);
+      document.getElementById('noteTitle').textContent = `Notes: ${tName}`;
+      document.getElementById('noteInput').value = notes[editingNoteId] || '';
+      document.getElementById('noteModal').classList.add('open');
+    }
+    function closeNote() { document.getElementById('noteModal').classList.remove('open'); }
+    function saveNote() {
+      const notes = getJson(NOTE_KEY);
+      const val = document.getElementById('noteInput').value.trim();
+      if (val) notes[editingNoteId] = val; else delete notes[editingNoteId];
+      setJson(NOTE_KEY, notes); closeNote(); render();
+    }
+
+    function openPdf(title, file, cName) {
+      setJson(LAST_KEY, { title, pdf: file, course: cName || '' });
+      const encoded = encodeURI(file);
+      document.getElementById('pdfTitle').textContent = title;
+      document.getElementById('pdfFrame').src = encoded;
+      document.getElementById('pdfExternal').href = encoded;
+      document.getElementById('pdfModal').classList.add('open');
+      render();
+    }
+    function closePdf() { document.getElementById('pdfModal').classList.remove('open'); document.getElementById('pdfFrame').src = ''; }
+
+    // Timer
+    function formatTime(s) {
+      const m = Math.floor(s / 60).toString().padStart(2, '0');
+      const sec = (s % 60).toString().padStart(2, '0');
+      return `${m}:${sec}`;
+    }
+    function updateTimerUI() {
+      const txt = formatTime(timerSeconds);
+      document.getElementById('timerBtn').textContent = `⏱ ${txt}`;
+      document.getElementById('timerDisplay').textContent = txt;
+    }
+    function toggleTimerModal() { document.getElementById('timerModal').classList.toggle('open'); }
+    function setTimerMode(mins) {
+      clearInterval(timerInterval); timerInterval = null;
+      timerDefault = mins * 60; timerSeconds = timerDefault;
+      document.getElementById('startStopBtn').textContent = 'Start';
+      updateTimerUI();
+    }
+    function startStopTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval); timerInterval = null;
+        document.getElementById('startStopBtn').textContent = 'Resume';
+      } else {
+        document.getElementById('startStopBtn').textContent = 'Pause';
+        timerInterval = setInterval(() => {
+          if (timerSeconds > 0) { timerSeconds--; updateTimerUI(); }
+          else { clearInterval(timerInterval); timerInterval = null; alert('Focus session complete! Take a short break.'); resetTimer(); }
+        }, 1000);
       }
-    ];
+    }
+    function resetTimer() {
+      clearInterval(timerInterval); timerInterval = null;
+      timerSeconds = timerDefault;
+      document.getElementById('startStopBtn').textContent = 'Start';
+      updateTimerUI();
+    }
+
+    function topicRowHtml(cName, t) {
+      const id = topicId(cName, t.title);
+      const isDone = Boolean(getJson(DONE_KEY)[id]);
+      const isStar = Boolean(getJson(STAR_KEY)[id]);
+      const hasNote = Boolean(getJson(NOTE_KEY)[id]);
+      return `
+        <div class="topic-item">
+          <div class="topic-left">
+            <button class="check-btn ${isDone ? 'done' : ''}" onclick="toggleDone('${escAttr(cName)}','${escAttr(t.title)}')" title="Mark done">${isDone ? '✓' : ''}</button>
+            <div style="min-width:0;">
+              <div class="topic-title ${isDone ? 'done' : ''}">${escapeHtml(t.title)}</div>
+              <div class="topic-badges">
+                ${t.ready ? '<span class="badge b-ready">PDF Ready</span>' : '<span class="badge b-soon">Coming Soon</span>'}
+                ${hasNote ? '<span class="badge b-note">Has Notes</span>' : ''}
+              </div>
+            </div>
+          </div>
+          <div class="topic-actions">
+            <button class="mini-btn" onclick="openNote('${escAttr(cName)}','${escAttr(t.title)}')" title="My Notes">📝</button>
+            <button class="mini-btn ${isStar ? 'starred' : ''}" onclick="toggleStar('${escAttr(cName)}','${escAttr(t.title)}')" title="Save for revision">${isStar ? '★' : '☆'}</button>
+            ${t.pdf ? `<button class="open-btn" onclick="openPdf('${escAttr(t.title)}','${escAttr(t.pdf)}','${escAttr(cName)}')">Read</button>` : `<button class="open-btn" disabled>Soon</button>`}
+          </div>
+        </div>`;
+    }
 
     function renderHome() {
-      document.getElementById('home-title').textContent = lang === 'en' ? 'Select Your Exam' : 'अपनी परीक्षा चुनें';
-      document.getElementById('home-sub').textContent = lang === 'en'
-        ? 'Choose an exam to view its Syllabus and topic-wise study modules.'
-        : 'पाठ्यक्रम और विषय-वार अध्ययन सामग्री देखने के लिए परीक्षा चुनें।';
+      const { totalTopics, readyTopics, doneTopics, savedTopics } = getTotals();
+      const streak = updateStreak();
+      const done = getJson(DONE_KEY);
+      const last = getJson(LAST_KEY, null);
+      const q = searchQuery.trim().toLowerCase();
 
-      const grid = document.getElementById('exam-grid');
-      grid.innerHTML = exams.map(ex => `
-        <div class="exam-card" onclick="openExam('${ex.id}')">
+      const filtered = courses.map((c, idx) => ({ ...c, idx })).filter(c => {
+        if (!q) return true;
+        return c.name.toLowerCase().includes(q) || c.topics.some(t => t.title.toLowerCase().includes(q));
+      });
+
+      const resumeHtml = last && last.pdf ? `
+        <div class="resume-card">
           <div>
-            <div class="exam-emoji">${ex.emoji}</div>
-            <h3>${ex[lang].name}</h3>
-            <p>${ex[lang].desc}</p>
+            <div class="resume-meta">Continue Studying</div>
+            <div class="resume-title">${escapeHtml(last.title)}</div>
           </div>
-          <div class="exam-meta">${ex.topics.length} ${lang === 'en' ? 'Topics →' : 'विषय →'}</div>
-        </div>
-      `).join('');
-    }
+          <button class="open-btn" onclick="openPdf('${escAttr(last.title)}','${escAttr(last.pdf)}','${escAttr(last.course||'')}')">Resume</button>
+        </div>` : '';
 
-    function openExam(id) {
-      currentExamId = id;
-      const ex = exams.find(e => e.id === id);
-      if (!ex) return;
-
-      document.getElementById('home-view').style.display = 'none';
-      document.getElementById('detail-view').style.display = 'block';
-      document.getElementById('back-btn').textContent = lang === 'en' ? '← Back to Exams' : '← परीक्षा सूची पर लौटें';
-      document.getElementById('detail-title').textContent = `${ex.emoji} ${ex[lang].name}`;
-      document.getElementById('detail-desc').textContent = ex[lang].desc;
-
-      const list = document.getElementById('topic-list');
-      list.innerHTML = ex.topics.map((t, idx) => {
-        const isSyl = idx === 0;
-        const statusText = t.content
-          ? (lang === 'en' ? 'Tap to view' : 'देखने के लिए टैप करें')
-          : (lang === 'en' ? 'Upload later' : 'बाद में अपलोड');
-        const bodyText = t.content
-          ? t.content
-          : (lang === 'en'
-              ? 'No content uploaded yet. You can add notes, PDF links, or MCQs for this topic later.'
-              : 'अभी सामग्री अपलोड नहीं की गई है। आप बाद में इस विषय के नोट्स, PDF या MCQ जोड़ सकते हैं।');
-
+      const cardsHtml = filtered.length ? filtered.map(c => {
+        const total = c.topics.length;
+        const completed = c.topics.filter(t => done[topicId(c.name, t.title)]).length;
+        const ready = c.topics.filter(t => t.ready).length;
+        const pct = total ? Math.round((completed / total) * 100) : 0;
         return `
-          <div class="topic-item ${isSyl ? 'syllabus-card' : ''}" onclick="this.classList.toggle('open')">
-            <div class="topic-top">
-              <div class="topic-left">
-                <div class="topic-num">${idx + 1}</div>
-                <div class="topic-title">${t[lang]}</div>
+          <div class="course-card" onclick="openCourse(${c.idx})">
+            <div style="display:flex;gap:12px;align-items:center;">
+              <div class="course-icon">${escapeHtml(c.icon)}</div>
+              <div>
+                <div class="course-name">${escapeHtml(c.name)}</div>
+                <div class="course-meta">${ready} PDF${ready===1?'':'s'} ready • ${total} topic${total===1?'':'s'}</div>
               </div>
-              <span class="topic-status ${t.content ? 'ready' : ''}">${statusText}</span>
             </div>
-            <div class="topic-body">${bodyText}</div>
+            <div>
+              <div class="prog-track"><div class="prog-fill" style="width:${pct}%"></div></div>
+              <div class="prog-text"><span>${completed}/${total} done</span><span>${pct}%</span></div>
+            </div>
+          </div>`;
+      }).join('') : `<div class="empty">No matching courses or topics found.</div>`;
+
+      return `
+        <section class="hero">
+          <div class="hero-top">
+            <div>
+              <h1>PoliPrep Hub</h1>
+              <p>Notes, Focus Timer, Revision Notes & Progress — all in one.</p>
+            </div>
+            <div class="streak-badge">🔥 ${streak} Day Streak</div>
           </div>
-        `;
+          <div class="hero-stats">
+            <div class="stat-box"><div class="stat-num">${courses.length}</div><div class="stat-lbl">Courses</div></div>
+            <div class="stat-box"><div class="stat-num">${readyTopics}/${totalTopics}</div><div class="stat-lbl">PDFs Ready</div></div>
+            <div class="stat-box"><div class="stat-num">${doneTopics}</div><div class="stat-lbl">Completed</div></div>
+            <div class="stat-box"><div class="stat-num">${savedTopics}</div><div class="stat-lbl">Saved</div></div>
+          </div>
+        </section>
+
+        ${resumeHtml}
+
+        <div class="search-wrap">
+          <span class="search-icon">🔍</span>
+          <input type="text" placeholder="Search courses or topics..." value="${escapeHtml(searchQuery)}" oninput="searchQuery=this.value; render();" />
+        </div>
+
+        <div class="sec-title"><span>Your Courses</span></div>
+        <div class="grid">${cardsHtml}</div>`;
+    }
+
+    function renderCourse() {
+      const c = courses[activeCourseIdx];
+      if (!c) return goHome();
+      const done = getJson(DONE_KEY);
+      const stars = getJson(STAR_KEY);
+      const total = c.topics.length;
+      const completed = c.topics.filter(t => done[topicId(c.name, t.title)]).length;
+      const pct = total ? Math.round((completed / total) * 100) : 0;
+
+      const filtered = c.topics.filter(t => {
+        const id = topicId(c.name, t.title);
+        if (activeTab === 'ready') return t.ready;
+        if (activeTab === 'pending') return !done[id];
+        if (activeTab === 'done') return done[id];
+        if (activeTab === 'saved') return stars[id];
+        return true;
+      });
+
+      return `
+        <button class="back-btn" onclick="goHome()">← Back to Courses</button>
+        <div class="course-card" style="cursor:default;margin-bottom:14px;">
+          <div style="display:flex;gap:12px;align-items:center;">
+            <div class="course-icon">${escapeHtml(c.icon)}</div>
+            <div>
+              <h2 style="margin:0;font-size:1.2rem;">${escapeHtml(c.name)}</h2>
+              <div class="course-meta">${escapeHtml(c.desc)}</div>
+            </div>
+          </div>
+          <div>
+            <div class="prog-track"><div class="prog-fill" style="width:${pct}%"></div></div>
+            <div class="prog-text"><span>${completed} of ${total} topics completed</span><span>${pct}%</span></div>
+          </div>
+        </div>
+
+        <div class="tabs">
+          <button class="tab ${activeTab==='all'?'active':''}" onclick="activeTab='all';render()">All (${total})</button>
+          <button class="tab ${activeTab==='ready'?'active':''}" onclick="activeTab='ready';render()">PDFs (${c.topics.filter(t=>t.ready).length})</button>
+          <button class="tab ${activeTab==='pending'?'active':''}" onclick="activeTab='pending';render()">Pending (${total-completed})</button>
+          <button class="tab ${activeTab==='done'?'active':''}" onclick="activeTab='done';render()">Done (${completed})</button>
+          <button class="tab ${activeTab==='saved'?'active':''}" onclick="activeTab='saved';render()">⭐ Saved</button>
+        </div>
+
+        <div class="topic-list">
+          ${filtered.length ? filtered.map(t => topicRowHtml(c.name, t)).join('') : `<div class="empty">No topics in this tab yet.</div>`}
+        </div>`;
+    }
+
+    function renderSaved() {
+      const stars = getJson(STAR_KEY);
+      const savedList = [];
+      courses.forEach(c => c.topics.forEach(t => {
+        if (stars[topicId(c.name, t.title)]) savedList.push({ course: c.name, topic: t });
+      }));
+      return `
+        <h2 style="margin:0 0 12px;">⭐ Saved for Revision</h2>
+        <div class="topic-list">
+          ${savedList.length ? savedList.map(x => topicRowHtml(x.course, x.topic)).join('') : `<div class="empty">No saved topics yet. Tap ☆ on any topic to bookmark it for quick exam revision.</div>`}
+        </div>`;
+    }
+
+    function renderProgress() {
+      const done = getJson(DONE_KEY);
+      const { totalTopics, doneTopics } = getTotals();
+      const overall = totalTopics ? Math.round((doneTopics / totalTopics) * 100) : 0;
+      const rows = courses.map(c => {
+        const total = c.topics.length;
+        const completed = c.topics.filter(t => done[topicId(c.name, t.title)]).length;
+        const pct = total ? Math.round((completed / total) * 100) : 0;
+        return `
+          <div class="course-card" style="cursor:default;">
+            <div class="course-name">${escapeHtml(c.icon)} ${escapeHtml(c.name)}</div>
+            <div class="prog-track"><div class="prog-fill" style="width:${pct}%"></div></div>
+            <div class="prog-text"><span>${completed}/${total} completed</span><span>${pct}%</span></div>
+          </div>`;
       }).join('');
-
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return `
+        <h2 style="margin:0 0 12px;">📊 Study Progress</h2>
+        <div class="hero">
+          <h1>${overall}% Overall Completion</h1>
+          <p>${doneTopics} of ${totalTopics} total topics marked done on this device.</p>
+        </div>
+        <div class="grid">${rows}</div>`;
     }
 
-    function showHome() {
-      currentExamId = null;
-      document.getElementById('detail-view').style.display = 'none';
-      document.getElementById('home-view').style.display = 'block';
-      renderHome();
+    function render() {
+      const app = document.getElementById('app');
+      if (view === 'course') app.innerHTML = renderCourse();
+      else if (view === 'saved') app.innerHTML = renderSaved();
+      else if (view === 'progress') app.innerHTML = renderProgress();
+      else app.innerHTML = renderHome();
     }
 
-    document.getElementById('lang-toggle').onclick = () => {
-      lang = lang === 'en' ? 'hi' : 'en';
-      if (currentExamId) openExam(currentExamId);
-      else renderHome();
-    };
-
-    document.getElementById('theme-toggle').onclick = () => {
-      document.body.classList.toggle('dark');
-      document.getElementById('theme-toggle').textContent = document.body.classList.contains('dark') ? '☀️' : '🌙';
-    };
-
-    renderHome();
+    async function init() {
+      try {
+        const res = await fetch(`data.json?t=${Date.now()}`);
+        if (!res.ok) throw new Error('Failed to load data.json');
+        courses = normalizeData(await res.json());
+        render();
+      } catch {
+        document.getElementById('app').innerHTML = `<div class="empty">⚠️ Could not load <b>data.json</b>. Make sure it exists in your repository and is valid JSON.</div>`;
+      }
+    }
+    init();
   </script>
 </body>
 </html>
